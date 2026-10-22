@@ -1,6 +1,12 @@
-# Meaningful Highlights
+![A note with highlights in five colours](docs/images/live-preview.png)
 
-Colour-code Obsidian highlights with a short marker, using the [Flexoki](https://github.com/kepano/flexoki) palette.
+Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives every highlight colour a meaning. You decide what each colour stands for, and the export groups your highlights by those meanings.
+
+Most highlight plugins give you colours. This one gives you categories: red can mean *important*, purple a *question*, green *I agree*. Rename them, add your own, or delete the ones you don't use. Colours come from the [Flexoki](https://stephango.com/flexoki) palette, with separate shades for light and dark mode.
+
+## How it works
+
+Start a highlight with a short marker in brackets:
 
 ```md
 ==(!)Deadline moved to Friday==   → Important (red)
@@ -10,52 +16,91 @@ Colour-code Obsidian highlights with a short marker, using the [Flexoki](https:/
 ==(-)Not convinced==              → Disagree (orange)
 ```
 
-- The marker is hidden in Reading view. In Live Preview it only shows while your cursor is inside the highlight. In Source mode it always shows.
-- Plain `==highlights==` keep Obsidian's default yellow, so none of the default categories use yellow.
-- Under **Settings → Meaningful Highlights** you can add, rename, reorder or delete categories, change symbols (1–3 letters or symbols; no spaces, `(`, `)`, `=`, or characters Markdown treats specially, such as `*`, `_`, `~`, `` ` ``, `$`, `%`, `[`, `]`, `\`, `<`, `>`, `|`, `#`), and pick separate light and dark mode colours from the Flexoki extended palette.
+The marker stays out of the way. It is hidden in Reading view, and in Live Preview it only shows while your cursor is inside the highlight. Plain `==highlights==` keep Obsidian's default yellow.
 
-### Upgrading old markers
+Your notes stay plain Markdown. Without the plugin, a highlight is still a highlight, just with a small marker at the start.
 
-Earlier versions used `(*)` for Key idea, but Markdown reads `*` as emphasis and can turn the rest of the line italic. Key idea now uses `(k)`. Any other saved symbol that is no longer allowed is swapped for a free one when the plugin loads, and a notice lists what changed.
+## Features
 
-To update existing notes, run **Update old markers in current note** (undo with Ctrl/Cmd+Z) or **Update old markers in all notes**, which tells you how many markers and notes it will change before it edits anything. Old markers become their category's current symbol. Markers of deleted categories, code blocks, inline code and frontmatter are left alone.
+**Your own categories.** Add, rename, reorder or delete categories under **Settings → Meaningful Highlights**. Each one has a name, a marker of 1–3 characters, and a colour for light and dark mode.
 
-## Colour bar (beta)
+![The category list in settings](docs/images/settings.png)
 
-Turn on **Colour bar** in settings to show the default highlight and every category at the bottom of the note whenever you select text in editing view. Click one to highlight the selection, or select inside an existing highlight to change its colour. Highlights stay on one line, so multi-line selections are ignored.
+**Export by meaning.** Turn a note's highlights into a summary grouped by category, in the order you set. Use it to collect every open question from a paper, or the key ideas from an article.
 
-On mobile the bar is a row of colour dots in a capsule above the editing toolbar, the same height as the toolbar. Screen readers still announce each colour's name.
+```md
+Highlights from [[How to take smart notes]]
 
-Each colour is also a command (**Highlight as Important**, **Highlight as default**, …) with a coloured dot icon. On mobile, add them to the toolbar in Obsidian's mobile toolbar settings to get the same buttons in the editing toolbar. The commands work whether or not the colour bar is on.
+### Important
+- Writing is the medium of thinking
 
-## Export
+### Question
+- Does this work for group research?
 
-The note's **⋯** menu (and the file explorer context menu, and the command palette) has two actions:
+### Key idea
+- Permanent notes should make sense on their own
+```
+
+**Colour bar (beta).** Select text and pick a colour from a bar at the bottom of the note, instead of typing the marker. Select inside an existing highlight to change its colour. On mobile it becomes a row of colour dots above the editing toolbar.
+
+<!-- Screenshot: mobile, text selected, colour dots above the toolbar. Save as docs/images/colour-bar-mobile.png -->
+
+**Commands for every colour.** Each category is also a command, such as **Highlight as Important**, with a coloured dot icon. Bind them to hotkeys, or add them to Obsidian's mobile toolbar.
+
+## Installation
+
+Meaningful Highlights works on desktop and mobile.
+
+1. Open **Settings → Community plugins** in Obsidian.
+2. Turn off **Restricted mode** if it's on.
+3. Click **Browse**, search for "Meaningful Highlights", then click **Install** and **Enable**.
+
+Or [open it in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights) directly.
+
+### Manual install
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/i-am-fran/obsidian-meaningful-highlights/releases/latest).
+2. Put them in `<your vault>/.obsidian/plugins/meaningful-highlights/`.
+3. Reload Obsidian and enable **Meaningful Highlights** under **Settings → Community plugins**.
+
+## Usage
+
+### Highlighting
+
+- Type the marker yourself: `==(?)text==`.
+- Or turn on **Colour bar** in settings, select text, and click a colour. Highlights stay on one line, so selections across several lines are ignored.
+- Or run a **Highlight as …** command from the command palette, a hotkey or the mobile toolbar. These work whether or not the colour bar is on.
+
+### Exporting
+
+The note's **⋯** menu, the file explorer's right-click menu and the command palette all have two actions:
 
 - **Export highlights to note** creates `<note> – Highlights.md` next to the note. If that file already exists, you're asked before it is overwritten.
 - **Copy highlights** copies the same Markdown to the clipboard.
 
-Output has one `###` heading per category, in settings order:
+Plain highlights go under an **Uncategorised** heading at the end. Turn this off with **Include uncategorised highlights in export**. Highlights in code blocks, inline code and frontmatter are left out.
 
-```md
-Highlights from [[Meeting notes]]
+### Settings
 
-### Important
-- Deadline moved to Friday
+- **Highlight opacity** sets how strong the background colour is.
+- **Categories** holds your list of meanings. Changing a category's colour updates every highlight that uses it.
+- **Reset categories** brings back the five defaults and removes any categories you added. Click twice to confirm.
 
-### Question
-- Is this still accurate
-```
+Markers can be 1–3 letters or symbols. They can't contain spaces, `(`, `)`, `=`, or characters Markdown treats specially: `*`, `_`, `~`, `` ` ``, `$`, `%`, `[`, `]`, `\`, `<`, `>`, `|`, `#`.
 
-Highlights inside code blocks, inline code and frontmatter are ignored.
+None of the default categories use yellow, so they never look like a plain highlight.
 
 ## Development
 
 ```bash
 npm install
-npm run build   # type-check + bundle to main.js
-npm test        # parser unit tests
+npm run build   # type-check and bundle to main.js
+npm test        # unit tests
 npm run dev     # watch mode
 ```
 
-To try it, copy or symlink this folder to `<vault>/.obsidian/plugins/meaningful-highlights/`. Then enable it under **Settings → Community plugins**. Obsidian loads `manifest.json`, `main.js` and `styles.css`.
+To try a build, copy or symlink this folder to `<vault>/.obsidian/plugins/meaningful-highlights/` and enable the plugin. Obsidian loads `manifest.json`, `main.js` and `styles.css`.
+
+## License
+
+[MIT](LICENSE)

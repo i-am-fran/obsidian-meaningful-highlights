@@ -1,7 +1,7 @@
 {
   "id": "meaningful-highlights",
   "name": "Meaningful Highlights",
-  "version": "1.0.0",
+  "version": "2026.10.1",
   "minAppVersion": "1.7.2",
   "description": "Colour-code highlights with short markers like ==(!)text== and export them grouped by category.",
   "author": "Francesco Puppo",
