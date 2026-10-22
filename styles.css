@@ -1,0 +1,168 @@
+/* Category colour comes from --mhl-bg, set per category in a generated <style>. */
+.markdown-rendered mark.mhl,
+.cm-s-obsidian .mhl,
+.mhl {
+	background-color: var(--mhl-bg);
+	color: inherit;
+}
+
+/* Live Preview: our mark and Obsidian's .cm-highlight can nest either way.
+   Clear the default highlight so only the category colour shows. */
+.cm-s-obsidian .mhl .cm-highlight,
+.cm-s-obsidian .cm-highlight:has(.mhl) {
+	background-color: transparent;
+}
+
+/* Settings tab */
+.mhl-setting-row .setting-item-info {
+	flex: 1 1 8em;
+	min-width: 0;
+}
+
+.mhl-setting-row .setting-item-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mhl-setting-row .setting-item-control {
+	flex: 0 0 auto;
+}
+
+.mhl-setting-preview {
+	padding: 0 0.3em;
+	border-radius: var(--radius-s);
+}
+
+.mhl-symbol-input {
+	width: 4em;
+	text-align: center;
+	font-family: var(--font-monospace);
+}
+
+button.mhl-swatch,
+button.mhl-palette-swatch {
+	padding: 0;
+	border: 1px solid var(--background-modifier-border);
+	box-shadow: none;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+button.mhl-swatch {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 50%;
+}
+
+button.mhl-swatch:focus-visible,
+button.mhl-swatch.is-open {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
+}
+
+/* Opens inside its category row, wrapping onto a line of its own under the controls. */
+.mhl-setting-row:has(> .mhl-palette) {
+	flex-wrap: wrap;
+}
+
+.mhl-palette {
+	flex-basis: 100%;
+	display: grid;
+	grid-template-columns: repeat(13, 1.25em);
+	justify-content: end;
+	gap: 3px;
+}
+
+button.mhl-palette-swatch {
+	width: 1.25em;
+	height: 1.25em;
+	border-radius: var(--radius-s);
+}
+
+button.mhl-palette-swatch:hover,
+button.mhl-palette-swatch:focus-visible {
+	outline: 2px solid var(--text-normal);
+	outline-offset: 1px;
+}
+
+button.mhl-palette-swatch.is-selected {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 1px;
+}
+
+.mhl-invalid {
+	border-color: var(--text-error) !important;
+}
+
+.mhl-beta-badge {
+	margin-left: 0.5em;
+	padding: 0 0.4em;
+	border-radius: var(--radius-s);
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	font-size: var(--font-ui-smaller);
+	vertical-align: middle;
+}
+
+/* Colour bar (beta), under each Markdown view while text is selected.
+   Hidden in Reading view, where the editor may still hold an old selection. */
+.mhl-color-bar {
+	display: none;
+	flex-wrap: wrap;
+	flex-shrink: 0;
+	gap: var(--size-4-2);
+	padding: var(--size-4-2) var(--size-4-3);
+	border-top: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+}
+
+button.mhl-color-bar-swatch {
+	height: auto;
+	padding: 0.1em 0.5em;
+	border-radius: var(--radius-s);
+	box-shadow: none;
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+	cursor: pointer;
+}
+
+.workspace-leaf-content[data-mode="source"] > .mhl-color-bar.is-visible {
+	display: flex;
+}
+
+/* Beat Obsidian's own button background, including on hover. */
+.mhl-color-bar button.mhl-color-bar-swatch.mhl {
+	background-color: var(--mhl-bg);
+}
+
+.mhl-color-bar button.mhl-color-bar-default {
+	background-color: var(--text-highlight-bg);
+}
+
+button.mhl-color-bar-swatch:hover,
+button.mhl-color-bar-swatch:focus-visible {
+	outline: 2px solid var(--text-normal);
+	outline-offset: 1px;
+}
+
+/* Mobile: the bar is part of the note's layout (not fixed or floating), so it
+   stacks above Obsidian's editing toolbar and nav bar instead of covering them.
+   Keep it to one short, side-scrolling row so it doesn't eat into the editor
+   while the keyboard and toolbar are open. */
+body.is-mobile .mhl-color-bar {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	padding: var(--size-4-1) var(--size-4-2);
+}
+
+body.is-mobile .mhl-color-bar::-webkit-scrollbar {
+	display: none;
+}
+
+body.is-mobile button.mhl-color-bar-swatch {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
