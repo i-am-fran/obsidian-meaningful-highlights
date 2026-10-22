@@ -745,16 +745,17 @@ var HighlighterSettingTab = class extends import_obsidian7.PluginSettingTab {
     const preview = row.nameEl.createSpan({ cls: `mhl mhl-${cat.id} mhl-setting-preview` });
     const updatePreview = () => preview.setText(`(${cat.symbol}) ${cat.name}`);
     updatePreview();
-    row.addText(
-      (t) => t.setPlaceholder("Name").setValue(cat.name).onChange(async (v) => {
+    row.addText((t) => {
+      t.inputEl.addClass("mhl-name-input");
+      t.setPlaceholder("Name").setValue(cat.name).onChange(async (v) => {
         const name = v.trim();
         t.inputEl.toggleClass("mhl-invalid", !name);
         if (!name) return;
         cat.name = name;
         updatePreview();
         await this.plugin.saveSettings();
-      })
-    );
+      });
+    });
     row.addText((t) => {
       t.inputEl.addClass("mhl-symbol-input");
       t.inputEl.maxLength = 3;
