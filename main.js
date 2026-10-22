@@ -230,12 +230,14 @@ var ColorBar = class {
   attach(view) {
     const bar = view.containerEl.createDiv({ cls: BAR_CLASS, attr: { role: "toolbar", "aria-label": "Highlight colours" } });
     bar.toggleClass("is-visible", view.editor.somethingSelected());
-    const addSwatch = (label, cls, symbol) => {
+    const addSwatch = (label, cls, symbol, dotColor) => {
       const button = bar.createEl("button", {
         cls: `mhl-color-bar-swatch ${cls}`,
-        text: label,
-        attr: { type: "button", "aria-label": `Highlight as ${label}` }
+        attr: { type: "button", "aria-label": `Highlight as ${label}`, title: label }
       });
+      button.style.setProperty("--mhl-dot", dotColor);
+      button.createSpan({ cls: "mhl-color-bar-dot" });
+      button.createSpan({ cls: "mhl-color-bar-label", text: label });
       button.addEventListener("mousedown", (e) => e.preventDefault());
       button.addEventListener("click", () => {
         if (view.getMode() !== "source") {
@@ -245,9 +247,9 @@ var ColorBar = class {
         applyHighlight(view.editor, this.getSettings(), symbol);
       });
     };
-    addSwatch("Default", "mhl-color-bar-default", null);
+    addSwatch("Default", "mhl-color-bar-default", null, "var(--text-highlight-bg)");
     for (const cat of this.getSettings().categories) {
-      addSwatch(cat.name, `mhl mhl-${cat.id}`, cat.symbol);
+      addSwatch(cat.name, `mhl mhl-${cat.id}`, cat.symbol, `var(--${swatchIconId(cat.id)})`);
     }
   }
 };

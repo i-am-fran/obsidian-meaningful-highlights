@@ -24,6 +24,8 @@ To update existing notes, run **Update old markers in current note** (undo with 
 
 Turn on **Colour bar** in settings to show the default highlight and every category at the bottom of the note whenever you select text in editing view. Click one to highlight the selection, or select inside an existing highlight to change its colour. Highlights stay on one line, so multi-line selections are ignored.
 
+On mobile the bar is a row of colour dots in a capsule above the editing toolbar, the same height as the toolbar. Screen readers still announce each colour's name.
+
 Each colour is also a command (**Highlight as Important**, **Highlight as default**, …) with a coloured dot icon. On mobile, add them to the toolbar in Obsidian's mobile toolbar settings to get the same buttons in the editing toolbar. The commands work whether or not the colour bar is on.
 
 ## Export

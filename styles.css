@@ -146,23 +146,68 @@ button.mhl-color-bar-swatch:focus-visible {
 	outline-offset: 1px;
 }
 
-/* Mobile: the bar is part of the note's layout (not fixed or floating), so it
-   stacks above Obsidian's editing toolbar and nav bar instead of covering them.
-   Keep it to one short, side-scrolling row so it doesn't eat into the editor
-   while the keyboard and toolbar are open. */
+.mhl-color-bar-dot {
+	display: none;
+}
+
+/* Mobile: a floating capsule of colour dots, styled like Obsidian's editing
+   toolbar pill (same height, background and button width) so the two read as
+   a pair. It stays part of the note's layout (not fixed or floating), so it
+   stacks above the toolbar instead of covering it. Names live in aria-label
+   and title. Many categories side-scroll instead of wrapping. */
 body.is-mobile .mhl-color-bar {
 	flex-wrap: nowrap;
+	justify-content: safe center;
+	gap: 0;
+	align-self: center;
+	width: fit-content;
+	max-width: calc(100% - var(--size-4-4));
+	height: var(--touch-size-m);
+	margin: var(--size-4-1) auto var(--size-4-2);
+	padding: 0 var(--size-4-1);
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
 	scrollbar-width: none;
-	padding: var(--size-4-1) var(--size-4-2);
+	border-top: none;
+	border-radius: var(--touch-size-m);
+	background-color: var(--touch-background);
 }
 
 body.is-mobile .mhl-color-bar::-webkit-scrollbar {
 	display: none;
 }
 
-body.is-mobile button.mhl-color-bar-swatch {
+body.is-mobile .mhl-color-bar button.mhl-color-bar-swatch {
 	flex-shrink: 0;
-	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--toolbar-option-width, var(--touch-size-m));
+	min-width: var(--touch-size-m);
+	height: var(--touch-size-m);
+	padding: 0;
+	background-color: transparent;
+}
+
+body.is-mobile .mhl-color-bar-label {
+	display: none;
+}
+
+body.is-mobile .mhl-color-bar-dot {
+	display: block;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background-color: var(--mhl-dot);
+	box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+	transition: transform 100ms ease-out;
+}
+
+body.is-mobile button.mhl-color-bar-swatch:hover,
+body.is-mobile button.mhl-color-bar-swatch:focus-visible {
+	outline: none;
+}
+
+body.is-mobile button.mhl-color-bar-swatch:active .mhl-color-bar-dot {
+	transform: scale(0.85);
 }
