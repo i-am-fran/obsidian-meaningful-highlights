@@ -122,9 +122,9 @@ export class HighlighterSettingTab extends PluginSettingTab {
 		const updatePreview = () => preview.setText(`(${cat.symbol}) ${cat.name}`);
 		updatePreview();
 
-		row.addText((t) =>
-			t
-				.setPlaceholder("Name")
+		row.addText((t) => {
+			t.inputEl.addClass("mhl-name-input");
+			t.setPlaceholder("Name")
 				.setValue(cat.name)
 				.onChange(async (v) => {
 					const name = v.trim();
@@ -133,8 +133,8 @@ export class HighlighterSettingTab extends PluginSettingTab {
 					cat.name = name;
 					updatePreview();
 					await this.plugin.saveSettings();
-				}),
-		);
+				});
+		});
 
 		row.addText((t) => {
 			t.inputEl.addClass("mhl-symbol-input");
