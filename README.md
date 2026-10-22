@@ -2,6 +2,8 @@
 
 Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives every highlight colour a meaning. You decide what each colour stands for, and the export groups your highlights by those meanings.
 
+[Documentation](https://i-am-fran.github.io/obsidian-meaningful-highlights/) · [Install in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights)
+
 Most highlight plugins give you colours. This one gives you categories: red can mean *important*, purple a *question*, green *I agree*. Rename them, add your own, or delete the ones you don't use. Colours come from the [Flexoki](https://stephango.com/flexoki) palette, with separate shades for light and dark mode.
 
 ## How it works
@@ -73,10 +75,10 @@ Or [open it in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights) d
 
 ### Exporting
 
-The note's **⋯** menu, the file explorer's right-click menu and the command palette all have two actions:
+Choose **Export highlights...** in the note's **⋯** menu or the file explorer's right-click menu, or run a command from the command palette:
 
-- **Export highlights to note** creates `<note> – Highlights.md` next to the note. If that file already exists, you're asked before it is overwritten.
-- **Copy highlights** copies the same Markdown to the clipboard.
+- **To a new note** (command: **Export highlights to note**) creates `<note> – Highlights.md` next to the note. If that file already exists, you're asked before it is overwritten.
+- **Copy to clipboard** (command: **Copy highlights**) copies the same Markdown to the clipboard.
 
 Plain highlights go under an **Uncategorised** heading at the end. Turn this off with **Include uncategorised highlights in export**. Highlights in code blocks, inline code and frontmatter are left out.
 
