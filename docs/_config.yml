@@ -1,0 +1,28 @@
+remote_theme: i-am-fran/web-docs-template
+plugins:
+  - jekyll-remote-theme
+
+collections:
+  docs:
+    output: false
+
+title: "Meaningful Highlights"
+tagline: "An Obsidian plugin that gives every highlight colour a meaning. Red can mean important, purple a question, and the export groups your highlights by meaning."
+description: "Meaningful Highlights is an Obsidian plugin for highlights with meanings: start a highlight with a marker like ==(?)text==, choose your own categories and colours, and export highlights grouped by category."
+github_url: "https://github.com/i-am-fran/obsidian-meaningful-highlights"
+author_url: "https://iamfran.com"
+author_label: "iamfran.com"
+repository: "i-am-fran/obsidian-meaningful-highlights"
+url: "https://i-am-fran.github.io"
+baseurl: "/obsidian-meaningful-highlights"
+
+markdown: kramdown
+kramdown:
+  auto_ids: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

@@ -1,6 +1,6 @@
 {
   "name": "meaningful-highlights",
-  "version": "1.0.0",
+  "version": "2026.10.1",
   "description": "Categorised, colour-coded highlights using Flexoki colours, with Markdown export.",
   "main": "main.js",
   "scripts": {
