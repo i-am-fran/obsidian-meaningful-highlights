@@ -1,19 +1,17 @@
 import { Editor, Notice, addIcon, removeIcon } from "obsidian";
+import { COLOR_IDS, ColorId, colorLabel } from "./colors";
 import type MeaningfulHighlights from "./main";
 import { highlightEdit } from "./parser";
-import type { HighlighterSettings } from "./settings";
 
-export const DEFAULT_SWATCH_ICON = "mhl-swatch-default";
-
-export function swatchIconId(categoryId: string): string {
-	return `mhl-swatch-${categoryId}`;
+export function swatchIconId(color: ColorId): string {
+	return `mhl-swatch-${color}`;
 }
 
 /**
- * Highlights the selection with a category (`symbol`, or null for a plain
- * highlight), or recolours the highlight under the cursor.
+ * Highlights the selection in a colour, or recolours the highlight under the
+ * cursor.
  */
-export function applyHighlight(editor: Editor, settings: HighlighterSettings, symbol: string | null): void {
+export function applyHighlight(editor: Editor, color: ColorId): void {
 	const from = editor.getCursor("from");
 	const to = editor.getCursor("to");
 	if (from.line !== to.line) {
@@ -21,7 +19,7 @@ export function applyHighlight(editor: Editor, settings: HighlighterSettings, sy
 		return;
 	}
 
-	const edit = highlightEdit(editor.getLine(from.line), from.ch, to.ch, settings.categories, symbol);
+	const edit = highlightEdit(editor.getLine(from.line), from.ch, to.ch, color);
 	if (!edit) {
 		if (from.ch === to.ch) new Notice("Select some text, or put the cursor inside a highlight.");
 		return;
@@ -30,16 +28,14 @@ export function applyHighlight(editor: Editor, settings: HighlighterSettings, sy
 	editor.focus();
 }
 
-// Filled circle in the swatch colour. The colour variables are set per theme
-// in the generated stylesheet, so the icon follows light/dark mode.
-const swatchSvg = (fill: string) =>
-	`<circle cx="50" cy="50" r="38" fill="${fill}" stroke="currentColor" stroke-width="6"/>`;
+// Filled circle in the theme's colour, so the icon follows light/dark mode.
+const swatchSvg = (color: ColorId) =>
+	`<circle cx="50" cy="50" r="38" fill="var(--color-${color})" stroke="currentColor" stroke-width="6"/>`;
 
 /**
- * One "Highlight as …" command per category plus Default, each with a colour
- * swatch icon, so they can be pinned to the mobile toolbar. Command ids use the
- * category id, so pinned commands survive renames. Call again whenever the
- * categories change.
+ * One "Highlight as <label>" command per colour, each with a coloured dot icon
+ * so it can be pinned to the mobile toolbar. Command ids use the colour, so
+ * hotkeys survive renaming a meaning. Call again whenever the meanings change.
  */
 export class HighlightCommands {
 	private registered: { commandId: string; iconId: string }[] = [];
@@ -48,10 +44,17 @@ export class HighlightCommands {
 
 	refresh(): void {
 		this.removeAll();
-		this.add("highlight-default", "Highlight as default", DEFAULT_SWATCH_ICON, "var(--text-highlight-bg)", null);
-		for (const cat of this.plugin.settings.categories) {
-			const iconId = swatchIconId(cat.id);
-			this.add(`highlight-${cat.id}`, `Highlight as ${cat.name}`, iconId, `var(--${iconId})`, cat.symbol);
+		for (const color of COLOR_IDS) {
+			const commandId = `highlight-${color}`;
+			const iconId = swatchIconId(color);
+			addIcon(iconId, swatchSvg(color));
+			this.plugin.addCommand({
+				id: commandId,
+				name: `Highlight as ${colorLabel(color, this.plugin.settings.meanings)}`,
+				icon: iconId,
+				editorCallback: (editor) => applyHighlight(editor, color),
+			});
+			this.registered.push({ commandId, iconId });
 		}
 	}
 
@@ -61,16 +64,5 @@ export class HighlightCommands {
 			removeIcon(iconId);
 		}
 		this.registered = [];
-	}
-
-	private add(commandId: string, name: string, iconId: string, fill: string, symbol: string | null): void {
-		addIcon(iconId, swatchSvg(fill));
-		this.plugin.addCommand({
-			id: commandId,
-			name,
-			icon: iconId,
-			editorCallback: (editor) => applyHighlight(editor, this.plugin.settings, symbol),
-		});
-		this.registered.push({ commandId, iconId });
 	}
 }

@@ -1,34 +1,24 @@
-import { EditorView } from "@codemirror/view";
-import { MarkdownView, Menu, Plugin, TFile } from "obsidian";
-import { ColorBar, colorBarSelectionListener } from "./color-bar";
+import { Menu, Plugin, TFile } from "obsidian";
 import { HighlightCommands } from "./highlight-commands";
 import { copyHighlights, exportHighlightsToNote } from "./export";
-import { buildLivePreviewPlugin, refreshHighlights } from "./live-preview";
-import { noticeRepairedSymbols, updateMarkersInNote, updateMarkersInVault } from "./migrate";
-import { buildReadingViewProcessor } from "./reading-view";
 import { HighlighterSettingTab, HighlighterSettings, sanitizeSettings } from "./settings";
-import { removeStyleSheet, updateStyleSheet } from "./style-sheet";
+import { HighlightToolbar } from "./toolbar";
 
 export default class MeaningfulHighlights extends Plugin {
 	settings!: HighlighterSettings;
-	private colorBar!: ColorBar;
+	private toolbar!: HighlightToolbar;
 	private highlightCommands!: HighlightCommands;
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
-		updateStyleSheet(this.settings);
-
-		const getSettings = () => this.settings;
-		this.registerMarkdownPostProcessor(buildReadingViewProcessor(getSettings));
-		this.registerEditorExtension([buildLivePreviewPlugin(getSettings), colorBarSelectionListener]);
 		this.addSettingTab(new HighlighterSettingTab(this.app, this));
 
 		this.highlightCommands = new HighlightCommands(this);
 		this.highlightCommands.refresh();
 
-		this.colorBar = new ColorBar(this.app.workspace, getSettings);
-		this.app.workspace.onLayoutReady(() => this.colorBar.attachAll());
-		this.registerEvent(this.app.workspace.on("layout-change", () => this.colorBar.attachAll()));
+		this.toolbar = new HighlightToolbar(this.app.workspace, () => this.settings);
+		this.app.workspace.onLayoutReady(() => this.toolbar.attachAll());
+		this.registerEvent(this.app.workspace.on("layout-change", () => this.toolbar.attachAll()));
 
 		this.registerEvent(
 			this.app.workspace.on("file-menu", (menu, file) => {
@@ -64,41 +54,30 @@ export default class MeaningfulHighlights extends Plugin {
 			checkCallback: (checking) => this.withActiveNote(checking, (f) => copyHighlights(this.app, f, this.settings)),
 		});
 		this.addCommand({
-			id: "update-old-markers-in-note",
-			name: "Update old markers in current note",
-			editorCallback: (_editor, view) => {
-				if (view instanceof MarkdownView) updateMarkersInNote(view, this.settings);
-			},
-		});
-		this.addCommand({
-			id: "update-old-markers-in-vault",
-			name: "Update old markers in all notes",
-			callback: () => void updateMarkersInVault(this.app, this.settings),
+			id: "toggle-toolbar",
+			name: "Toggle highlight toolbar",
+			callback: () => void this.toggleToolbar(),
 		});
 	}
 
 	onunload(): void {
-		removeStyleSheet();
-		this.colorBar.removeAll();
+		this.toolbar.removeAll();
 		this.highlightCommands.removeAll();
 	}
 
 	async loadSettings(): Promise<void> {
-		const { settings, repaired } = sanitizeSettings(await this.loadData());
-		this.settings = settings;
-		// Persist repaired symbols so the notice only shows once.
-		if (repaired.length) {
-			await this.saveData(this.settings);
-			noticeRepairedSymbols(repaired);
-		}
+		this.settings = sanitizeSettings(await this.loadData());
 	}
 
 	async saveSettings(): Promise<void> {
 		await this.saveData(this.settings);
-		updateStyleSheet(this.settings);
-		this.refreshViews();
-		this.colorBar.refresh();
+		this.toolbar.refresh();
 		this.highlightCommands.refresh();
+	}
+
+	async toggleToolbar(): Promise<void> {
+		this.settings.showToolbar = !this.settings.showToolbar;
+		await this.saveSettings();
 	}
 
 	private withActiveNote(checking: boolean, run: (file: TFile) => void): boolean {
@@ -106,17 +85,5 @@ export default class MeaningfulHighlights extends Plugin {
 		if (!file || file.extension !== "md") return false;
 		if (!checking) run(file);
 		return true;
-	}
-
-	/** Re-applies decorations and re-renders reading views after a settings change. */
-	private refreshViews(): void {
-		this.app.workspace.getLeavesOfType("markdown").forEach((leaf) => {
-			const view = leaf.view;
-			if (!(view instanceof MarkdownView)) return;
-			// `editor.cm` is Obsidian's CodeMirror 6 EditorView (not in the public typings).
-			const cm = (view.editor as unknown as { cm?: EditorView }).cm;
-			cm?.dispatch({ effects: refreshHighlights.of(null) });
-			view.previewMode.rerender(true);
-		});
 	}
 }
