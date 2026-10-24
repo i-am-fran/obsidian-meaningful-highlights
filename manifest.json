@@ -1,9 +1,9 @@
 {
   "id": "meaningful-highlights",
   "name": "Meaningful Highlights",
-  "version": "2026.10.1",
-  "minAppVersion": "1.7.2",
-  "description": "Colour-code highlights with short markers like ==(!)text== and export them grouped by category.",
+  "version": "2026.10.2",
+  "minAppVersion": "1.14.0",
+  "description": "Give Obsidian's highlight colours a meaning, apply them from a toolbar, and export highlights grouped by meaning.",
   "author": "i-am-fran-dot-com",
   "authorUrl": "https://github.com/i-am-fran",
   "isDesktopOnly": false

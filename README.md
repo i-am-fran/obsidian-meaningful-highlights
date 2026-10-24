@@ -1,57 +1,54 @@
-![A note with highlights in five colours](docs/images/live-preview.png)
+<!-- Screenshot: a note with highlights in several colours. Save as docs/images/live-preview.png -->
+![A note with highlights in several colours](docs/images/live-preview.png)
 
-Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives every highlight colour a meaning. You decide what each colour stands for, and the export groups your highlights by those meanings.
+Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives each of Obsidian's highlight colours a meaning. You decide what red, yellow or purple stands for, apply colours from a toolbar, and export a note's highlights grouped by meaning.
 
 [Documentation](https://i-am-fran.github.io/obsidian-meaningful-highlights/) · [Install in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights)
 
-Most highlight plugins give you colours. This one gives you categories: red can mean *important*, purple a *question*, green *I agree*. Rename them, add your own, or delete the ones you don't use. Colours come from the [Flexoki](https://stephango.com/flexoki) palette, with separate shades for light and dark mode.
+Obsidian 1.14 added coloured highlights, but its menus only say "Red" or "Green". If you highlight with a system, say yellow for key concepts, green for actions and purple for disagreements, the colours carry no meaning. This plugin adds it.
 
 ## How it works
 
-Start a highlight with a short marker in brackets:
+Highlights use Obsidian's own colour syntax. A colour emoji at the start sets the colour:
 
 ```md
-==(!)Deadline moved to Friday==   → Important (red)
-==(?)Is this still accurate==     → Question (purple)
-==(k)Key insight==                → Key idea (blue)
-==(+)Good point==                 → Agree (green)
-==(-)Not convinced==              → Disagree (orange)
+==🔴Deadline moved to Friday==
+==🟣Is this still accurate==
+==🟢Send the draft to Sam==
 ```
 
-The marker stays out of the way. It is hidden in Reading view, and in Live Preview it only shows while your cursor is inside the highlight. Plain `==highlights==` keep Obsidian's default yellow.
-
-Your notes stay plain Markdown. Without the plugin, a highlight is still a highlight, just with a small marker at the start.
+Your notes contain nothing plugin-specific. Without the plugin, they look exactly the same.
 
 ## Features
 
-**Your own categories.** Add, rename, reorder or delete categories under **Settings → Meaningful Highlights**. Each one has a name, a marker of 1–3 characters, and a colour for light and dark mode.
+**A meaning for each colour.** Under **Settings → Meaningful Highlights**, type what each of the six colours means. Leave one empty and it keeps its name.
 
-![The category list in settings](docs/images/settings.png)
+<!-- Screenshot: the Meanings list in settings. Save as docs/images/settings.png -->
+![The six colours in settings, each with a meaning](docs/images/settings.png)
 
-**Export by meaning.** Turn a note's highlights into a summary grouped by category, in the order you set. Use it to collect every open question from a paper, or the key ideas from an article.
+**A toolbar of colours.** Turn it on and a row of the six colours sits at the bottom of each note. Select text and click a colour, or click inside a highlight to change its colour. It can show the meanings as names. Bind a hotkey to **Toggle highlight toolbar** to show and hide it. On mobile it's a row of dots.
+
+<!-- Screenshot: the toolbar with names at the bottom of a note. Save as docs/images/toolbar.png -->
+
+**A command for every colour.** **Highlight as …** appears once per colour, named after its meaning. Bind them to hotkeys or add them to Obsidian's mobile toolbar.
+
+**Export by meaning.** Turn a note's highlights into a summary with a heading per meaning. Plain `==highlights==` count as yellow.
 
 ```md
 Highlights from [[How to take smart notes]]
 
-### Important
+### Key concepts
 - Writing is the medium of thinking
 
-### Question
-- Does this work for group research?
-
-### Key idea
-- Permanent notes should make sense on their own
+### Disagree
+- Permanent notes don't need to stand alone
 ```
 
-**Colour bar (beta).** Select text and pick a colour from a bar at the bottom of the note, instead of typing the marker. Select inside an existing highlight to change its colour. On mobile it becomes a row of colour dots above the editing toolbar.
-
-<!-- Screenshot: mobile, text selected, colour dots above the toolbar. Save as docs/images/colour-bar-mobile.png -->
-
-**Commands for every colour.** Each category is also a command, such as **Highlight as Important**, with a coloured dot icon. Bind them to hotkeys, or add them to Obsidian's mobile toolbar.
+Every feature, including the little ones, is in [All features](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#all-features).
 
 ## Installation
 
-Meaningful Highlights works on desktop and mobile.
+Meaningful Highlights needs Obsidian 1.14 or later. It works on desktop and mobile.
 
 1. Open **Settings → Community plugins** in Obsidian.
 2. Turn off **Restricted mode** if it's on.
@@ -65,32 +62,9 @@ Or [open it in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights) d
 2. Put them in `<your vault>/.obsidian/plugins/meaningful-highlights/`.
 3. Reload Obsidian and enable **Meaningful Highlights** under **Settings → Community plugins**.
 
-## Usage
+## Settings
 
-### Highlighting
-
-- Type the marker yourself: `==(?)text==`.
-- Or turn on **Colour bar** in settings, select text, and click a colour. Highlights stay on one line, so selections across several lines are ignored.
-- Or run a **Highlight as …** command from the command palette, a hotkey or the mobile toolbar. These work whether or not the colour bar is on.
-
-### Exporting
-
-Choose **Export highlights...** in the note's **⋯** menu or the file explorer's right-click menu, or run a command from the command palette:
-
-- **To a new note** (command: **Export highlights to note**) creates `<note> – Highlights.md` next to the note. If that file already exists, you're asked before it is overwritten.
-- **Copy to clipboard** (command: **Copy highlights**) copies the same Markdown to the clipboard.
-
-Plain highlights go under an **Uncategorised** heading at the end. Turn this off with **Include uncategorised highlights in export**. Highlights in code blocks, inline code and frontmatter are left out.
-
-### Settings
-
-- **Highlight opacity** sets how strong the background colour is.
-- **Categories** holds your list of meanings. Changing a category's colour updates every highlight that uses it.
-- **Reset categories** brings back the five defaults and removes any categories you added. Click twice to confirm.
-
-Markers can be 1–3 letters or symbols. They can't contain spaces, `(`, `)`, `=`, or characters Markdown treats specially: `*`, `_`, `~`, `` ` ``, `$`, `%`, `[`, `]`, `\`, `<`, `>`, `|`, `#`.
-
-None of the default categories use yellow, so they never look like a plain highlight.
+Three settings: the meaning of each colour, **Show toolbar** and **Show names on toolbar**. See [Settings](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#settings).
 
 ## Development
 

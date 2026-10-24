@@ -11,13 +11,14 @@ headings:
     label: Privacy
 ---
 
-Meaningful Highlights gives every highlight colour a meaning. You decide what each colour stands for, and the export groups a note's highlights by those meanings. Your notes stay plain Markdown.
+Meaningful Highlights gives each of Obsidian's highlight colours a meaning. You decide what each colour stands for, and the export groups a note's highlights by those meanings. Your notes contain only Obsidian's own highlight syntax.
 
-![A note with highlights in five colours: important, question, key idea, agree and disagree]({{ '/images/live-preview.png' | relative_url }}){: .doc-section__media}
+<!-- Screenshot: a note with highlights in several colours. Save as docs/images/live-preview.png -->
+![A note with highlights in several colours]({{ '/images/live-preview.png' | relative_url }}){: .doc-section__media}
 
 ### Install {#install}
 
-Meaningful Highlights works on desktop and mobile.
+Meaningful Highlights needs Obsidian 1.14 or later, and works on desktop and mobile.
 
 1. In Obsidian, open Settings → Community plugins.
 2. Turn off **Restricted mode** if it's on.
@@ -31,14 +32,11 @@ To install by hand, download `main.js`, `manifest.json` and `styles.css` from th
 
 ### Your first highlight {#first-highlight}
 
-1. In any note, type `==(?)Does this hold for small teams?==`. The highlight turns purple: it's a **Question**.
-2. Move the cursor out of the highlight. The `(?)` marker disappears.
-3. Add a few more with `(!)`, `(k)`, `(+)` and `(-)`.
-4. Open the command palette and run **Copy highlights**. Paste somewhere: your highlights are grouped under a heading per category.
-
-<aside class="callout callout--tip not-prose" markdown="1">
-**Tip:** plain `==highlights==` without a marker keep Obsidian's yellow. None of the default categories use yellow, so the two never look alike.
-</aside>
+1. In Settings → Meaningful Highlights, type a meaning next to Purple, such as "Question".
+2. Turn on **Show toolbar**. Six colours appear at the bottom of the note.
+3. In a note, select a few words and click the purple dot. The text becomes `==🟣…==` and turns purple.
+4. Add a few more in other colours.
+5. Open the command palette and run **Copy highlights**. Paste somewhere: your highlights are grouped under a heading per meaning.
 
 ### Privacy {#privacy}
 

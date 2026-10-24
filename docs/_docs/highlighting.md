@@ -3,46 +3,55 @@ title: Highlighting
 slug: highlighting
 order: 2
 headings:
-  - id: markers
-    label: Markers
-  - id: colour-bar
-    label: Colour bar
+  - id: emoji
+    label: Colour emoji
+  - id: obsidian-menu
+    label: Obsidian's menu
+  - id: toolbar
+    label: Toolbar
   - id: highlight-commands
-    label: Commands
+    label: Commands and hotkeys
 ---
 
-There are three ways to give a highlight a meaning. They all write the same Markdown, so you can mix them.
+There are several ways to colour a highlight. They all write Obsidian's own syntax, so you can mix them.
 
-### Markers {#markers}
+### Colour emoji {#emoji}
 
-Start a highlight with the category's marker in brackets:
+Start a highlight with one of the six colour emoji:
 
 ```markdown
-==(!)Deadline moved to Friday==   → Important (red)
-==(?)Is this still accurate==     → Question (purple)
-==(k)Key insight==                → Key idea (blue)
-==(+)Good point==                 → Agree (green)
-==(-)Not convinced==              → Disagree (orange)
+==🔴Deadline moved to Friday==
+==🟠Check the units==
+==🟡Key concept==
+==🟢Send the draft to Sam==
+==🔵Example from chapter 3==
+==🟣Is this still accurate==
 ```
 
-The marker stays out of the way. Reading view hides it. Live Preview shows it only while your cursor is inside the highlight, so you can see and change it.
+A plain `==highlight==` counts as yellow.
 
-A marker that doesn't belong to any category counts as a plain highlight: it stays yellow and goes under **Uncategorised** in the export.
+### Obsidian's menu {#obsidian-menu}
 
-### Colour bar {#colour-bar}
+Obsidian 1.14 has a colour submenu in its formatting menu, and suggests colours when you type `==`. Highlights made there work the same. Obsidian's menus show colour names, not your meanings. Use the toolbar or the commands to see your meanings.
 
-The colour bar is in beta and off by default. Turn on **Colour bar** in Settings → Meaningful Highlights.
+### Toolbar {#toolbar}
 
-- Select text and a bar with your categories appears at the bottom of the note. Click one to highlight the selection.
-- Select inside an existing highlight to change its colour.
-- On mobile, the bar becomes a row of colour dots above the editing toolbar.
-- Highlights stay on one line, so a selection across several lines is ignored.
-- It works in editing view. In Reading view, switch to editing first.
+Turn on **Show toolbar** in Settings → Meaningful Highlights, or run **Toggle highlight toolbar**.
 
-<!-- Screenshot: mobile, text selected, colour dots above the toolbar. Save as docs/images/colour-bar-mobile.png -->
+- A row of the six colours sits at the bottom of each note, all the time while it's on.
+- Select text on one line and click a colour to highlight it.
+- Put the cursor in a highlight, or select inside one, and click a colour to change it.
+- With **Show names on toolbar** on, each button shows its meaning. Long meanings are cut short with "…", and the full meaning shows as a tooltip.
+- Clicking a colour keeps your selection and cursor in the editor.
+- It shows in editing view (Live Preview and Source mode), not Reading view.
+- On mobile it's a row of dots above the editing toolbar, without names.
 
-### Commands {#highlight-commands}
+<!-- Screenshot: the toolbar with names at the bottom of a note. Save as docs/images/toolbar.png -->
 
-Every category is also a command, such as **Highlight as Important**, with a coloured dot as its icon. **Highlight as default** makes a plain yellow highlight.
+Highlights stay on one line. A selection across several lines, or nothing selected outside a highlight, shows a notice and changes nothing.
 
-Run them from the command palette, give them hotkeys in Settings → Hotkeys, or add them to Obsidian's mobile toolbar. They work whether the colour bar is on or off. Renaming a category keeps its hotkey and its place in the toolbar.
+### Commands and hotkeys {#highlight-commands}
+
+Each colour is also a command named after its meaning, such as **Highlight as Key concepts**, with a coloured dot as its icon. Colours with no meaning are named after the colour, such as **Highlight as Red**. **Toggle highlight toolbar** shows and hides the toolbar.
+
+Run them from the command palette, give them hotkeys in Settings → Hotkeys, or add them to Obsidian's mobile toolbar. Toggle has no hotkey until you set one. Renaming a meaning keeps its hotkey.

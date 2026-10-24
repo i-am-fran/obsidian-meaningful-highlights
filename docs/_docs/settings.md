@@ -3,30 +3,24 @@ title: Settings
 slug: settings
 order: 5
 headings:
-  - id: settings-opacity
-    label: Highlight opacity
-  - id: settings-uncategorised
-    label: Uncategorised in export
-  - id: settings-colour-bar
-    label: Colour bar
-  - id: settings-reset
-    label: Reset categories
+  - id: settings-meanings
+    label: Meanings
+  - id: settings-toolbar
+    label: Show toolbar
+  - id: settings-names
+    label: Show names on toolbar
 ---
 
-Everything is in Settings → Meaningful Highlights. The category list is covered in [Categories](#categories).
+Everything is in Settings → Meaningful Highlights. There are three settings.
 
-### Highlight opacity {#settings-opacity}
+### Meanings {#settings-meanings}
 
-How strong the background colour is, from 0.1 to 1. The default is 0.35.
+A text field for each of the six colours. Leave one empty to use the colour's name. See [Meanings](#meanings).
 
-### Include uncategorised highlights in export {#settings-uncategorised}
+### Show toolbar {#settings-toolbar}
 
-On by default. Plain highlights go under an **Uncategorised** heading at the end of the export. Turn it off to export only highlights with a category.
+Off by default. Shows a row of the six colours at the bottom of each note. The **Toggle highlight toolbar** command flips the same setting, so you can give it a hotkey. See [Toolbar](#toolbar).
 
-### Colour bar {#settings-colour-bar}
+### Show names on toolbar {#settings-names}
 
-Off by default, and in beta. When it's on, selecting text shows your categories at the bottom of the note. See [Colour bar](#colour-bar).
-
-### Reset categories {#settings-reset}
-
-**Reset to defaults** brings back the five default categories with their original names, markers and colours. Categories you added are removed. Click twice to confirm.
+On by default. Shows each colour's meaning next to its dot, cut short with "…" if it's long. On mobile only the dots are shown.
