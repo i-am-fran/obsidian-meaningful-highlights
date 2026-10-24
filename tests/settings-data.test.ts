@@ -1,53 +1,46 @@
 import { describe, expect, it } from "vitest";
+import { COLOR_IDS } from "../src/colors";
 import { DEFAULT_SETTINGS, sanitizeSettings } from "../src/settings-data";
 
-const cat = (id: string, symbol: string) => ({ id, name: id, symbol, light: "red-400", dark: "red-600" });
-const symbols = (raw: unknown) => sanitizeSettings(raw).settings.categories.map((c) => [c.id, c.symbol]);
+describe("DEFAULT_SETTINGS", () => {
+	it("has an empty meaning for every colour", () => {
+		expect(Object.keys(DEFAULT_SETTINGS.meanings)).toEqual([...COLOR_IDS]);
+		for (const id of COLOR_IDS) expect(DEFAULT_SETTINGS.meanings[id]).toBe("");
+		expect(DEFAULT_SETTINGS.showToolbar).toBe(false);
+		expect(DEFAULT_SETTINGS.showNames).toBe(true);
+	});
+});
 
 describe("sanitizeSettings", () => {
-	it("uses defaults, with the old Key idea marker listed, when nothing is saved", () => {
-		const { settings, repaired } = sanitizeSettings(null);
-		expect(settings.categories).toEqual(DEFAULT_SETTINGS.categories);
-		expect(settings.legacyMarkers).toEqual([{ symbol: "*", categoryId: "key-idea" }]);
-		expect(repaired).toEqual([]);
+	it.each([undefined, null, "x"])("returns fresh defaults for %s", (raw) => {
+		const result = sanitizeSettings(raw);
+		expect(result).toEqual(DEFAULT_SETTINGS);
+		expect(result).not.toBe(DEFAULT_SETTINGS);
+		result.meanings.red = "changed";
+		expect(DEFAULT_SETTINGS.meanings.red).toBe("");
 	});
 
-	it("swaps the old Key idea symbol back to its default", () => {
-		const { settings, repaired } = sanitizeSettings({ categories: [cat("key-idea", "*")] });
-		expect(settings.categories[0].symbol).toBe("k");
-		expect(repaired).toEqual([{ name: "key-idea", from: "*", to: "k" }]);
+	it("falls back to defaults for old-format data", () => {
+		const old = { categories: [{ id: "important", name: "Important", symbol: "!" }], opacity: 0.5, showColorBar: true };
+		expect(sanitizeSettings(old)).toEqual(DEFAULT_SETTINGS);
 	});
 
-	it("gives other invalid symbols a spare one and remembers the old marker", () => {
-		const { settings } = sanitizeSettings({ categories: [cat("mine", "#")] });
-		expect(settings.categories[0].symbol).toBe("@");
-		expect(settings.legacyMarkers).toContainEqual({ symbol: "#", categoryId: "mine" });
-	});
-
-	it("never hands out a symbol saved further down, or the same spare twice", () => {
-		expect(symbols({ categories: [cat("a", "#"), cat("b", "$"), cat("c", "@")] })).toEqual([
-			["a", "&"],
-			["b", "^"],
-			["c", "@"],
-		]);
-		expect(symbols({ categories: [cat("key-idea", "*"), cat("other", "k")] })).toEqual([
-			["key-idea", "@"],
-			["other", "k"],
-		]);
-	});
-
-	it("keeps saved legacy markers only while their symbol is still invalid", () => {
-		const { settings } = sanitizeSettings({
-			categories: [],
-			legacyMarkers: [
-				{ symbol: "$", categoryId: "x" },
-				{ symbol: "!", categoryId: "y" },
-				{ symbol: "a b", categoryId: "z" },
-			],
+	it("keeps valid string meanings and drops everything else", () => {
+		const result = sanitizeSettings({
+			meanings: { green: "Actionable", blue: 3, pink: "x" },
+			showToolbar: true,
+			showNames: false,
 		});
-		expect(settings.legacyMarkers).toEqual([
-			{ symbol: "*", categoryId: "key-idea" },
-			{ symbol: "$", categoryId: "x" },
-		]);
+		expect(result.meanings.green).toBe("Actionable");
+		for (const id of COLOR_IDS) if (id !== "green") expect(result.meanings[id]).toBe("");
+		expect(result.meanings).not.toHaveProperty("pink");
+		expect(result.showToolbar).toBe(true);
+		expect(result.showNames).toBe(false);
+	});
+
+	it("falls back to defaults for non-boolean toggles", () => {
+		const result = sanitizeSettings({ showToolbar: "yes", showNames: 0 });
+		expect(result.showToolbar).toBe(false);
+		expect(result.showNames).toBe(true);
 	});
 });
