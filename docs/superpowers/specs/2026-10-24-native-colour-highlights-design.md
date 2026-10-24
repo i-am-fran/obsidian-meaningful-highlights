@@ -42,10 +42,14 @@ A fixed list, in Obsidian's order: red, orange, yellow, green, blue, purple. Eac
 
 Keep the existing parser approach (single-line `==…==`, skipping code blocks, inline code and frontmatter, which today's `findHighlights` already handles). Replace marker detection with emoji detection: a highlight whose text starts with one of the six emoji gets that colour; anything else is yellow. The highlight text used in the export has the emoji removed.
 
-**Builder must verify in Obsidian 1.14** exactly what Obsidian accepts and writes, and match it:
-- whether a space after the emoji is allowed or written (`==🔴 text==`), and how it renders;
-- whether emoji with or without a variation selector (U+FE0F) count;
-- what the formatting submenu writes for yellow (`==🟡text==` or plain `==text==`). The toolbar's yellow button writes the same thing.
+**Verified in Obsidian's own code** (the installed 1.15.0 `app.js` and `app.css`, read on 2026-10-24):
+- Obsidian looks only at the first code point after `==`. Circles 🔴 🟠 🟡 🟢 🔵 🟣 and squares 🟥 🟧 🟨 🟩 🟦 🟪 both set the colour. Anything else, including a variation selector after the emoji, is ordinary text.
+- It writes circles only, with no space after them. Yellow is written as `==🟡text==`. A space after the emoji is allowed but is part of the highlighted text.
+- Its menus also have a "Default" (no emoji) entry. Its "Default" is plain `==text==`, which falls back to yellow unless the theme sets `--text-highlight-bg`. For this plugin plain is still yellow, as above.
+- Recolouring replaces just the emoji and leaves the text alone.
+- Theme colours: `--color-red` … `--color-purple` for dots, `--highlight-background-red` … `--highlight-background-yellow` (and the rest) for highlight backgrounds.
+
+The toolbar's yellow button writes `==🟡text==`, like Obsidian.
 
 ## Applying a colour
 
@@ -68,7 +72,7 @@ Behaviour is as today's `applyHighlight`. With text selected on one line, wrap i
 - **Export highlights to note** and **Copy highlights**: unchanged ids and behaviour.
 - The file menu's **Export highlights...** submenu: unchanged.
 
-Dot colours (toolbar, command icons, settings) should come from Obsidian's own highlight colour CSS variables if 1.14 has them, so they match the theme. The builder finds them; if there aren't any, hard-code colours close to Obsidian's.
+Dot colours (toolbar, command icons, settings) use `var(--color-<colour>)`; toolbar button backgrounds with names use `var(--highlight-background-<colour>)`, so both follow the theme.
 
 ## Export
 
