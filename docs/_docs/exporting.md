@@ -17,9 +17,11 @@ The export turns a note's highlights into a short summary, with a heading per me
 Highlights from [[How to take smart notes]]
 
 ### Key concepts
+
 - Writing is the medium of thinking
 
 ### Disagree
+
 - Permanent notes don't need to stand alone
 ```
 

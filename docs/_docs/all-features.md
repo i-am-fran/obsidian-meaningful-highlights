@@ -22,7 +22,7 @@ Every feature in one list, including the little ones.
 - Toolbar in editing view only.
 - Click a colour to highlight a selection, or to change the colour of a highlight.
 - Clicking keeps your selection in the editor.
-- Optional meanings as names on the toolbar, cut short with "…", full text as tooltip.
+- Optional meanings as names on the toolbar, cut short with "…", full meaning in a "Highlight as ..." tooltip.
 - On mobile, the toolbar is a row of dots above the editing toolbar.
 - **Toggle highlight toolbar** command for a hotkey.
 - **Highlight as …** command for every colour, with a coloured dot icon.

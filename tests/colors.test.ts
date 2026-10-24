@@ -36,7 +36,7 @@ describe("readColorMarker", () => {
 	});
 
 	it("ignores a trailing variation selector", () => {
-		expect(readColorMarker("\u{1F534}️x")).toEqual({ color: "red", length: 2 });
+		expect(readColorMarker("\u{1F534}\u{FE0F}x")).toEqual({ color: "red", length: 2 });
 	});
 });
 

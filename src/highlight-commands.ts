@@ -1,17 +1,28 @@
 import { Editor, Notice, addIcon, removeIcon } from "obsidian";
 import { COLOR_IDS, ColorId, colorLabel } from "./colors";
 import type MeaningfulHighlights from "./main";
-import { highlightEdit } from "./parser";
+import type { HighlighterSettings } from "./settings";
+import { findHighlights, highlightEdit } from "./parser";
 
 export function swatchIconId(color: ColorId): string {
 	return `mhl-swatch-${color}`;
+}
+
+type Meanings = HighlighterSettings["meanings"];
+
+// Explains why highlightEdit had nothing to do.
+function noEditMessage(line: string, from: number, to: number, color: ColorId, meanings: Meanings): string {
+	const inside = findHighlights(line, { skipCode: false }).find((h) => from >= h.from && to <= h.to);
+	if (inside) return `Already highlighted as ${colorLabel(color, meanings)}.`;
+	if (line.slice(from, to).trim() !== "") return "The selection overlaps a highlight.";
+	return "Select some text, or put the cursor inside a highlight.";
 }
 
 /**
  * Highlights the selection in a colour, or recolours the highlight under the
  * cursor.
  */
-export function applyHighlight(editor: Editor, color: ColorId): void {
+export function applyHighlight(editor: Editor, color: ColorId, meanings: Meanings): void {
 	const from = editor.getCursor("from");
 	const to = editor.getCursor("to");
 	if (from.line !== to.line) {
@@ -19,9 +30,10 @@ export function applyHighlight(editor: Editor, color: ColorId): void {
 		return;
 	}
 
-	const edit = highlightEdit(editor.getLine(from.line), from.ch, to.ch, color);
+	const line = editor.getLine(from.line);
+	const edit = highlightEdit(line, from.ch, to.ch, color);
 	if (!edit) {
-		if (from.ch === to.ch) new Notice("Select some text, or put the cursor inside a highlight.");
+		new Notice(noEditMessage(line, from.ch, to.ch, color, meanings));
 		return;
 	}
 	editor.replaceRange(edit.insert, { line: from.line, ch: edit.from }, { line: from.line, ch: edit.to });
@@ -52,7 +64,7 @@ export class HighlightCommands {
 				id: commandId,
 				name: `Highlight as ${colorLabel(color, this.plugin.settings.meanings)}`,
 				icon: iconId,
-				editorCallback: (editor) => applyHighlight(editor, color),
+				editorCallback: (editor) => applyHighlight(editor, color, this.plugin.settings.meanings),
 			});
 			this.registered.push({ commandId, iconId });
 		}

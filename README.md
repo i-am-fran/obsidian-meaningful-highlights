@@ -38,9 +38,11 @@ Your notes contain nothing plugin-specific. Without the plugin, they look exactl
 Highlights from [[How to take smart notes]]
 
 ### Key concepts
+
 - Writing is the medium of thinking
 
 ### Disagree
+
 - Permanent notes don't need to stand alone
 ```
 

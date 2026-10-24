@@ -34,10 +34,6 @@ const EMOJI_TO_COLOR = new Map<string, ColorId>([
 	["\u{1F7EA}", "purple"],
 ]);
 
-export function isColorId(value: unknown): value is ColorId {
-	return typeof value === "string" && (COLOR_IDS as readonly string[]).includes(value);
-}
-
 // Only the first code point counts; anything else (even U+FE0F) is text.
 export function readColorMarker(content: string): { color: ColorId; length: number } | null {
 	const codePoint = content.codePointAt(0);

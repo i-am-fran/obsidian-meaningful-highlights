@@ -34,7 +34,7 @@ describe("findHighlights", () => {
 
 	it("counts only the first code point as the marker", () => {
 		expect(summary("==⭐x==")).toEqual([["yellow", "⭐x"]]);
-		expect(summary("==🔴️x==")).toEqual([["red", "️x"]]);
+		expect(summary("==🔴\u{FE0F}x==")).toEqual([["red", "\u{FE0F}x"]]);
 	});
 
 	it("skips empty highlights", () => {
@@ -89,6 +89,10 @@ describe("maskCode", () => {
 });
 
 describe("highlightEdit", () => {
+	it("returns null for a selection running from inside a highlight to outside it", () => {
+		expect(highlightEdit("==🔴hi== there", 4, 12, "blue")).toBeNull();
+	});
+
 	it("wraps the selection in the colour's emoji", () => {
 		expect(highlightEdit("say hello", 4, 9, "green")).toEqual({ from: 4, to: 9, insert: "==🟢hello==" });
 	});

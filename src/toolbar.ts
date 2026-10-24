@@ -49,7 +49,7 @@ export class HighlightToolbar {
 			const label = colorLabel(color, settings.meanings);
 			const button = bar.createEl("button", {
 				cls: "mhl-toolbar-button",
-				attr: { type: "button", "aria-label": `Highlight as ${label}`, title: `Highlight as ${label}` },
+				attr: { type: "button", "aria-label": `Highlight as ${label}` },
 			});
 			button.style.setProperty("--mhl-dot", `var(--color-${color})`);
 			button.style.setProperty("--mhl-bg", `var(--highlight-background-${color})`);
@@ -57,7 +57,7 @@ export class HighlightToolbar {
 			button.createSpan({ cls: "mhl-toolbar-label", text: label });
 			// Keep focus and selection in the editor.
 			button.addEventListener("mousedown", (e) => e.preventDefault());
-			button.addEventListener("click", () => applyHighlight(view.editor, color));
+			button.addEventListener("click", () => applyHighlight(view.editor, color, settings.meanings));
 		}
 	}
 }

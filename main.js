@@ -149,16 +149,23 @@ function highlightEdit(line, from, to, color) {
 function swatchIconId(color) {
   return `mhl-swatch-${color}`;
 }
-function applyHighlight(editor, color) {
+function noEditMessage(line, from, to, color, meanings) {
+  const inside = findHighlights(line, { skipCode: false }).find((h) => from >= h.from && to <= h.to);
+  if (inside) return `Already highlighted as ${colorLabel(color, meanings)}.`;
+  if (line.slice(from, to).trim() !== "") return "The selection overlaps a highlight.";
+  return "Select some text, or put the cursor inside a highlight.";
+}
+function applyHighlight(editor, color, meanings) {
   const from = editor.getCursor("from");
   const to = editor.getCursor("to");
   if (from.line !== to.line) {
     new import_obsidian.Notice("Highlights can't span more than one line.");
     return;
   }
-  const edit = highlightEdit(editor.getLine(from.line), from.ch, to.ch, color);
+  const line = editor.getLine(from.line);
+  const edit = highlightEdit(line, from.ch, to.ch, color);
   if (!edit) {
-    if (from.ch === to.ch) new import_obsidian.Notice("Select some text, or put the cursor inside a highlight.");
+    new import_obsidian.Notice(noEditMessage(line, from.ch, to.ch, color, meanings));
     return;
   }
   editor.replaceRange(edit.insert, { line: from.line, ch: edit.from }, { line: from.line, ch: edit.to });
@@ -180,7 +187,7 @@ var HighlightCommands = class {
         id: commandId,
         name: `Highlight as ${colorLabel(color, this.plugin.settings.meanings)}`,
         icon: iconId,
-        editorCallback: (editor) => applyHighlight(editor, color)
+        editorCallback: (editor) => applyHighlight(editor, color, this.plugin.settings.meanings)
       });
       this.registered.push({ commandId, iconId });
     }
@@ -399,14 +406,14 @@ var HighlightToolbar = class {
       const label = colorLabel(color, settings.meanings);
       const button = bar.createEl("button", {
         cls: "mhl-toolbar-button",
-        attr: { type: "button", "aria-label": `Highlight as ${label}`, title: `Highlight as ${label}` }
+        attr: { type: "button", "aria-label": `Highlight as ${label}` }
       });
       button.style.setProperty("--mhl-dot", `var(--color-${color})`);
       button.style.setProperty("--mhl-bg", `var(--highlight-background-${color})`);
       button.createSpan({ cls: "mhl-toolbar-dot" });
       button.createSpan({ cls: "mhl-toolbar-label", text: label });
       button.addEventListener("mousedown", (e) => e.preventDefault());
-      button.addEventListener("click", () => applyHighlight(view.editor, color));
+      button.addEventListener("click", () => applyHighlight(view.editor, color, settings.meanings));
     }
   }
 };

@@ -41,7 +41,7 @@ Turn on **Show toolbar** in Settings → Meaningful Highlights, or run **Toggle 
 - A row of the six colours sits at the bottom of each note, all the time while it's on.
 - Select text on one line and click a colour to highlight it.
 - Put the cursor in a highlight, or select inside one, and click a colour to change it.
-- With **Show names on toolbar** on, each button shows its meaning. Long meanings are cut short with "…", and the full meaning shows as a tooltip.
+- With **Show names on toolbar** on, each button shows its meaning. Long meanings are cut short with "…", and a "Highlight as ..." tooltip shows the full meaning.
 - Clicking a colour keeps your selection and cursor in the editor.
 - It shows in editing view (Live Preview and Source mode), not Reading view.
 - On mobile it's a row of dots above the editing toolbar, without names.
