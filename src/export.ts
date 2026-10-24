@@ -1,47 +1,11 @@
 import { App, Notice, TFile, normalizePath } from "obsidian";
-import { findHighlights } from "./parser";
-import type { HighlighterSettings } from "./settings";
+import { highlightsMarkdown } from "./export-markdown";
+import type { HighlighterSettings } from "./settings-data";
 import { confirm, plural } from "./ui";
-
-interface ExportResult {
-	markdown: string;
-	count: number;
-}
-
-/** Builds the export Markdown: one `###` section per category, in settings order. */
-export function buildHighlightsMarkdown(
-	app: App,
-	file: TFile,
-	content: string,
-	settings: HighlighterSettings,
-	sourcePath: string,
-): ExportResult {
-	const highlights = findHighlights(content, settings.categories);
-	const groups = new Map<string | null, string[]>();
-	for (const h of highlights) {
-		if (h.categoryId === null && !settings.includeUncategorised) continue;
-		const list = groups.get(h.categoryId) ?? [];
-		list.push(h.text);
-		groups.set(h.categoryId, list);
-	}
-
-	const sections: string[] = [];
-	const addSection = (title: string, items: string[] | undefined) => {
-		if (!items?.length) return;
-		sections.push(`### ${title}\n\n${items.map((t) => `- ${t}`).join("\n")}`);
-	};
-	for (const c of settings.categories) addSection(c.name, groups.get(c.id));
-	addSection("Uncategorised", groups.get(null));
-
-	const count = [...groups.values()].reduce((n, list) => n + list.length, 0);
-	const link = app.fileManager.generateMarkdownLink(file, sourcePath);
-	const markdown = `Highlights from ${link}\n\n${sections.join("\n\n")}\n`;
-	return { markdown, count };
-}
 
 export async function copyHighlights(app: App, file: TFile, settings: HighlighterSettings): Promise<void> {
 	const content = await app.vault.cachedRead(file);
-	const { markdown, count } = buildHighlightsMarkdown(app, file, content, settings, file.path);
+	const { markdown, count } = highlightsMarkdown(content, settings.meanings, app.fileManager.generateMarkdownLink(file, file.path));
 	if (count === 0) {
 		new Notice("No highlights found");
 		return;
@@ -64,7 +28,7 @@ export async function exportHighlightsToNote(app: App, file: TFile, settings: Hi
 	}
 
 	const content = await app.vault.cachedRead(file);
-	const { markdown, count } = buildHighlightsMarkdown(app, file, content, settings, targetPath);
+	const { markdown, count } = highlightsMarkdown(content, settings.meanings, app.fileManager.generateMarkdownLink(file, targetPath));
 	if (count === 0) {
 		new Notice("No highlights found");
 		return;
