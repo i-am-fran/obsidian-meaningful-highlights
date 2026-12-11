@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, type Setting, type SettingDefinitionItem } from 'obsidian';
+import { type App, PluginSettingTab, type Setting, type SettingDefinitionItem } from 'obsidian';
 import { COLOUR_IDS, COLOUR_NAMES, type ColourId } from './colours';
 import type MeaningfulHighlightsPlugin from './main';
 import type { MeaningfulHighlightsSettings } from './settingsData';

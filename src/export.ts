@@ -1,4 +1,4 @@
-import { App, Notice, TFile, normalizePath } from 'obsidian';
+import { type App, Notice, TFile, normalizePath } from 'obsidian';
 import { highlightsMarkdown } from './exportMarkdown';
 import type { MeaningfulHighlightsSettings } from './settingsData';
 import { confirm, plural } from './ui';

@@ -1,4 +1,4 @@
-import { App, Modal, Setting } from 'obsidian';
+import { type App, Modal, Setting } from 'obsidian';
 
 /** `n` and `word`, made plural unless `n` is 1: "1 highlight", "3 highlights". */
 export const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;

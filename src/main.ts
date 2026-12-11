@@ -1,4 +1,4 @@
-import { Menu, Plugin, TFile } from 'obsidian';
+import { type Menu, Plugin, TFile } from 'obsidian';
 import { HighlightCommands } from './highlightCommands';
 import { copyHighlights, exportHighlightsToNote } from './export';
 import { MeaningfulHighlightsSettingTab } from './settings';

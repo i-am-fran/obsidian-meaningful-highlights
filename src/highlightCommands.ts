@@ -1,4 +1,4 @@
-import { Editor, Notice, addIcon, removeIcon } from 'obsidian';
+import { type Editor, Notice, addIcon, removeIcon } from 'obsidian';
 import { COLOUR_IDS, colourLabel, type ColourId } from './colours';
 import type MeaningfulHighlightsPlugin from './main';
 import type { MeaningfulHighlightsSettings } from './settingsData';

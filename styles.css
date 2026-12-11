@@ -21,7 +21,7 @@
 	background-color: var(--background-primary);
 }
 
-.workspace-leaf-content[data-mode='source'] > .mhl-toolbar {
+.workspace-leaf-content[data-mode="source"] > .mhl-toolbar {
 	display: flex;
 }
 

@@ -1,4 +1,4 @@
-import { MarkdownView, Workspace } from 'obsidian';
+import { MarkdownView, type Workspace } from 'obsidian';
 import { COLOUR_IDS, colourLabel } from './colours';
 import { applyHighlight } from './highlightCommands';
 import type { MeaningfulHighlightsSettings } from './settingsData';
