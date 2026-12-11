@@ -4,18 +4,18 @@ slug: highlighting
 order: 2
 headings:
   - id: emoji
-    label: Colour emoji
+    label: Start with a colour emoji
   - id: obsidian-menu
-    label: Obsidian's menu
+    label: Use Obsidian's menu
   - id: toolbar
-    label: Toolbar
+    label: Use the toolbar
   - id: highlight-commands
-    label: Commands and hotkeys
+    label: Use commands and hotkeys
 ---
 
 There are several ways to colour a highlight. They all write Obsidian's own syntax, so you can mix them.
 
-### Colour emoji {#emoji}
+### Start with a colour emoji {#emoji}
 
 Start a highlight with one of the six colour emoji:
 
@@ -30,13 +30,13 @@ Start a highlight with one of the six colour emoji:
 
 A plain `==highlight==` counts as yellow.
 
-### Obsidian's menu {#obsidian-menu}
+### Use Obsidian's menu {#obsidian-menu}
 
 Obsidian 1.14 has a colour submenu in its formatting menu, and suggests colours when you type `==`. Highlights made there work the same. Obsidian's menus show colour names, not your meanings. Use the toolbar or the commands to see your meanings.
 
-### Toolbar {#toolbar}
+### Use the toolbar {#toolbar}
 
-Turn on **Show toolbar** in Settings → Meaningful Highlights, or run **Toggle highlight toolbar**.
+Turn on **Show toolbar** in **Settings** → **Meaningful Highlights**, or run **Toggle highlight toolbar**.
 
 - A row of the six colours sits at the bottom of each note, all the time while it's on.
 - Select text on one line and click a colour to highlight it.
@@ -50,8 +50,8 @@ Turn on **Show toolbar** in Settings → Meaningful Highlights, or run **Toggle 
 
 Highlights stay on one line. A selection across several lines, or nothing selected outside a highlight, shows a notice and changes nothing.
 
-### Commands and hotkeys {#highlight-commands}
+### Use commands and hotkeys {#highlight-commands}
 
 Each colour is also a command named after its meaning, such as **Highlight as Key concepts**, with a coloured dot as its icon. Colours with no meaning are named after the colour, such as **Highlight as Red**. **Toggle highlight toolbar** shows and hides the toolbar.
 
-Run them from the command palette, give them hotkeys in Settings → Hotkeys, or add them to Obsidian's mobile toolbar. Toggle has no hotkey until you set one. Renaming a meaning keeps its hotkey.
+Run them from the command palette, give them hotkeys in **Settings** → **Hotkeys**, or add them to Obsidian's mobile toolbar. Toggle has no hotkey until you set one. Renaming a meaning keeps its hotkey.

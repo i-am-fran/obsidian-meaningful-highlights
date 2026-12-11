@@ -11,7 +11,7 @@ headings:
     label: Show names on toolbar
 ---
 
-Everything is in Settings → Meaningful Highlights. There are three settings.
+Everything is in **Settings** → **Meaningful Highlights**. There are three settings, and Obsidian's settings search finds them. Search for a meaning, such as "Disagree", to find its colour.
 
 ### Meanings {#settings-meanings}
 
@@ -19,7 +19,7 @@ A text field for each of the six colours. Leave one empty to use the colour's na
 
 ### Show toolbar {#settings-toolbar}
 
-Off by default. Shows a row of the six colours at the bottom of each note. The **Toggle highlight toolbar** command flips the same setting, so you can give it a hotkey. See [Toolbar](#toolbar).
+Off by default. Shows a row of the six colours at the bottom of each note. The **Toggle highlight toolbar** command flips the same setting, so you can give it a hotkey. See [Use the toolbar](#toolbar).
 
 ### Show names on toolbar {#settings-names}
 

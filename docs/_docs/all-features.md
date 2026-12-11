@@ -15,7 +15,7 @@ Every feature in one list, including the little ones.
 
 ### Highlighting {#features-highlighting}
 
-- Uses Obsidian's own colour syntax: `==🔴text==`. Notes look the same without the plugin.
+- Uses Obsidian's own colour syntax: `==🔴text==`. Notes look the same without Meaningful Highlights.
 - Six colours in Obsidian's order: red, orange, yellow, green, blue, purple.
 - Plain `==highlights==` count as yellow.
 - Toolbar of the six colours at the bottom of each note, always visible while on.
@@ -34,6 +34,7 @@ Every feature in one list, including the little ones.
 
 - A meaning for each colour; empty uses the colour's name.
 - Changes apply to the toolbar and commands straight away.
+- Settings show up in Obsidian's settings search; search for a meaning to find its colour.
 - Colours follow your theme.
 
 ### Export {#features-export}
