@@ -1,7 +1,7 @@
 {
 	"id": "meaningful-highlights",
 	"name": "Meaningful Highlights",
-	"version": "2026.10.2",
+	"version": "2026.12.1",
 	"minAppVersion": "1.14.0",
 	"description": "Give Obsidian's highlight colours a meaning, apply them from a toolbar, and export highlights grouped by meaning.",
 	"author": "Fran",
