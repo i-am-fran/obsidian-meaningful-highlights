@@ -62,15 +62,18 @@ export class MeaningfulHighlightsSettingTab extends PluginSettingTab {
 				name.appendText(COLOUR_NAMES[colour]);
 			}),
 		);
-		setting.addText((text) =>
+		setting.addText((text) => {
 			text
 				.setPlaceholder(COLOUR_NAMES[colour])
 				.setValue(this.plugin.settings.meanings[colour])
 				.onChange(async (value) => {
 					this.plugin.settings.meanings[colour] = value;
 					await this.plugin.saveSettings();
-				}),
-		);
+				});
+			// Obsidian searches the definitions it stored last, so store them again with the new meaning as an alias.
+			// On leaving the field, not on every key, so typing isn't interrupted by a re-render.
+			text.inputEl.addEventListener('blur', () => this.update());
+		});
 	}
 }
 
