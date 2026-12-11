@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.2
+
+- A shorter plugin description, following Obsidian's review.
+
 ## 2026.12.1
 
 - **Search your settings.** Meaningful Highlights' settings now show up in Obsidian's settings search, and searching for a meaning finds its colour.
