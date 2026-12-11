@@ -1,32 +1,25 @@
 ---
-title: More
+title: Questions & Support
 slug: more
 order: 7
 headings:
-  - id: old-markers
-    label: Old markers
   - id: limits
     label: Limits
-  - id: feedback
-    label: Feedback
-  - id: licence
-    label: Licence
+  - id: support
+    label: Get help
 ---
-
-### Old markers {#old-markers}
-
-Older versions used `(*)` for Key idea. If your notes still have it, run **Update old markers in current note** or **Update old markers in all notes** from the command palette to change them to the current marker. The vault-wide command asks before changing anything, and the single-note one can be undone.
 
 ### Limits {#limits}
 
 - A highlight stays on one line. Selecting text across several lines doesn't highlight it.
-- The colour bar works in editing view only.
-- Without the plugin, highlights are still highlights, with a small marker at the start.
+- The toolbar works in editing view only.
+- Obsidian's own formatting menu and `==` suggestions show colour names, not your meanings.
+- Without Meaningful Highlights, highlights look exactly the same.
 
-### Feedback {#feedback}
+### Get help {#support}
 
-Found a bug or have an idea? Open an issue on [GitHub]({{ site.github_url }}/issues).
+Found a bug or have an idea? Please [open an issue]({{ site.github_url }}/issues).
 
-### Licence {#licence}
+Meaningful Highlights is free. If it helps you, you can [buy me a coffee](https://www.buymeacoffee.com/iamfran).
 
-Meaningful Highlights is open source under the [MIT licence]({{ site.github_url }}/blob/main/LICENSE).
+Changes are listed in the [changelog]({{ site.github_url }}/blob/main/CHANGELOG.md). Meaningful Highlights is [MIT licensed]({{ site.github_url }}/blob/main/LICENSE).

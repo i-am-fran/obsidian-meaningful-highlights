@@ -1,108 +1,103 @@
-![A note with highlights in five colours](docs/images/live-preview.png)
+# Meaningful Highlights
 
-Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives every highlight colour a meaning. You decide what each colour stands for, and the export groups your highlights by those meanings.
+![A note with highlights in several colours](docs/images/live-preview.png)
 
-[Documentation](https://i-am-fran.github.io/obsidian-meaningful-highlights/) · [Install in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights)
+Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives each of Obsidian's highlight colours a meaning. You decide what red, yellow or purple stands for, apply colours from a toolbar, and export a note's highlights grouped by meaning.
 
-Most highlight plugins give you colours. This one gives you categories: red can mean *important*, purple a *question*, green *I agree*. Rename them, add your own, or delete the ones you don't use. Colours come from the [Flexoki](https://stephango.com/flexoki) palette, with separate shades for light and dark mode.
+- **[Install in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights)**
+- **[Documentation](https://i-am-fran.github.io/obsidian-meaningful-highlights/)**
+- **[Report a bug](https://github.com/i-am-fran/obsidian-meaningful-highlights/issues)**
+
+<a href="https://www.buymeacoffee.com/iamfran" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="41" width="148"></a>
+
+Obsidian 1.14 added coloured highlights, but its menus only say "Red" or "Green". If you highlight with a system, say yellow for key concepts, green for actions and purple for disagreements, the colours carry no meaning. Meaningful Highlights adds it.
 
 ## How it works
 
-Start a highlight with a short marker in brackets:
+Highlights use Obsidian's own colour syntax. A colour emoji at the start sets the colour:
 
 ```md
-==(!)Deadline moved to Friday==   → Important (red)
-==(?)Is this still accurate==     → Question (purple)
-==(k)Key insight==                → Key idea (blue)
-==(+)Good point==                 → Agree (green)
-==(-)Not convinced==              → Disagree (orange)
+==🔴Deadline moved to Friday==
+==🟣Is this still accurate==
+==🟢Send the draft to Sam==
 ```
 
-The marker stays out of the way. It is hidden in Reading view, and in Live Preview it only shows while your cursor is inside the highlight. Plain `==highlights==` keep Obsidian's default yellow.
-
-Your notes stay plain Markdown. Without the plugin, a highlight is still a highlight, just with a small marker at the start.
+Your notes contain nothing plugin-specific. Without Meaningful Highlights, they look exactly the same.
 
 ## Features
 
-**Your own categories.** Add, rename, reorder or delete categories under **Settings → Meaningful Highlights**. Each one has a name, a marker of 1–3 characters, and a colour for light and dark mode.
+**A meaning for each colour.** Under **Settings** → **Meaningful Highlights**, type what each of the six colours means. Leave one empty and it keeps its name.
 
-![The category list in settings](docs/images/settings.png)
+![The six colours in settings, each with a meaning](docs/images/settings.png)
 
-**Export by meaning.** Turn a note's highlights into a summary grouped by category, in the order you set. Use it to collect every open question from a paper, or the key ideas from an article.
+**A toolbar of colours.** Turn it on and a row of the six colours sits at the bottom of each note. Select text and click a colour, or click inside a highlight to change its colour. It can show the meanings as names. Bind a hotkey to **Toggle highlight toolbar** to show and hide it. On mobile it's a row of dots.
+
+<!-- Screenshot: the toolbar with names at the bottom of a note. Save as docs/images/toolbar.png -->
+
+**A command for every colour.** **Highlight as …** appears once per colour, named after its meaning. Bind them to hotkeys or add them to Obsidian's mobile toolbar.
+
+**Export by meaning.** Turn a note's highlights into a summary with a heading per meaning. Plain `==highlights==` count as yellow.
 
 ```md
 Highlights from [[How to take smart notes]]
 
-### Important
+### Key concepts
+
 - Writing is the medium of thinking
 
-### Question
-- Does this work for group research?
+### Disagree
 
-### Key idea
-- Permanent notes should make sense on their own
+- Permanent notes don't need to stand alone
 ```
 
-**Colour bar (beta).** Select text and pick a colour from a bar at the bottom of the note, instead of typing the marker. Select inside an existing highlight to change its colour. On mobile it becomes a row of colour dots above the editing toolbar.
-
-<!-- Screenshot: mobile, text selected, colour dots above the toolbar. Save as docs/images/colour-bar-mobile.png -->
-
-**Commands for every colour.** Each category is also a command, such as **Highlight as Important**, with a coloured dot icon. Bind them to hotkeys, or add them to Obsidian's mobile toolbar.
+Every feature, including the little ones, is in [All features](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#all-features).
 
 ## Installation
 
-Meaningful Highlights works on desktop and mobile.
+You need Obsidian 1.14 or newer. Meaningful Highlights works on desktop and mobile.
 
-1. Open **Settings → Community plugins** in Obsidian.
-2. Turn off **Restricted mode** if it's on.
-3. Click **Browse**, search for "Meaningful Highlights", then click **Install** and **Enable**.
+To install Meaningful Highlights:
 
-Or [open it in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights) directly.
+1. Open **Settings** → **Community plugins** → **Browse**.
+2. Search for **Meaningful Highlights**.
+3. Click **Install**, and then **Enable**.
 
-### Manual install
+Then [make your first highlight](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#first-highlight).
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/i-am-fran/obsidian-meaningful-highlights/releases/latest).
-2. Put them in `<your vault>/.obsidian/plugins/meaningful-highlights/`.
-3. Reload Obsidian and enable **Meaningful Highlights** under **Settings → Community plugins**.
+Other ways to install:
 
-## Usage
+- **BRAT:** add `i-am-fran/obsidian-meaningful-highlights` in the BRAT plugin to follow every release as soon as it's published.
+- **By hand:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/i-am-fran/obsidian-meaningful-highlights/releases/latest), put them in `<vault>/.obsidian/plugins/meaningful-highlights/`, and then turn on Meaningful Highlights in **Settings** → **Community plugins**. To check the files were built from this repository, run `gh attestation verify main.js --repo i-am-fran/obsidian-meaningful-highlights`.
 
-### Highlighting
+## Settings
 
-- Type the marker yourself: `==(?)text==`.
-- Or turn on **Colour bar** in settings, select text, and click a colour. Highlights stay on one line, so selections across several lines are ignored.
-- Or run a **Highlight as …** command from the command palette, a hotkey or the mobile toolbar. These work whether or not the colour bar is on.
+In **Settings** → **Meaningful Highlights** you give each colour a meaning and choose whether to show the toolbar and the names on it. Obsidian's settings search finds them, and finds a colour by its meaning. The documentation lists [every setting and its default](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#settings).
 
-### Exporting
+## Support
 
-Choose **Export highlights...** in the note's **⋯** menu or the file explorer's right-click menu, or run a command from the command palette:
+Found a bug or have an idea? [Open an issue](https://github.com/i-am-fran/obsidian-meaningful-highlights/issues).
 
-- **To a new note** (command: **Export highlights to note**) creates `<note> – Highlights.md` next to the note. If that file already exists, you're asked before it is overwritten.
-- **Copy to clipboard** (command: **Copy highlights**) copies the same Markdown to the clipboard.
+Meaningful Highlights is free. If it helps you, you can buy me a coffee:
 
-Plain highlights go under an **Uncategorised** heading at the end. Turn this off with **Include uncategorised highlights in export**. Highlights in code blocks, inline code and frontmatter are left out.
-
-### Settings
-
-- **Highlight opacity** sets how strong the background colour is.
-- **Categories** holds your list of meanings. Changing a category's colour updates every highlight that uses it.
-- **Reset categories** brings back the five defaults and removes any categories you added. Click twice to confirm.
-
-Markers can be 1–3 letters or symbols. They can't contain spaces, `(`, `)`, `=`, or characters Markdown treats specially: `*`, `_`, `~`, `` ` ``, `$`, `%`, `[`, `]`, `\`, `<`, `>`, `|`, `#`.
-
-None of the default categories use yellow, so they never look like a plain highlight.
+<a href="https://www.buymeacoffee.com/iamfran" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="60" width="217"></a>
 
 ## Development
 
-```bash
+```
 npm install
-npm run build   # type-check and bundle to main.js
-npm test        # unit tests
-npm run dev     # watch mode
+npm run dev     # watch build to main.js
+npm run build   # type-check and production build
+npm test        # vitest
+npm run lint    # eslint
+npm run format  # prettier
 ```
 
-To try a build, copy or symlink this folder to `<vault>/.obsidian/plugins/meaningful-highlights/` and enable the plugin. Obsidian loads `manifest.json`, `main.js` and `styles.css`.
+To try a build, link this folder to `<vault>/.obsidian/plugins/meaningful-highlights/` and turn it on. Changes are listed in the [changelog](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE).
+
+## Made with AI
+
+Part of this project has been developed with the help of AI. I'm improving my development skills and it's helping me to learn new skills and review my code. If you don't like it, I understand your stance.

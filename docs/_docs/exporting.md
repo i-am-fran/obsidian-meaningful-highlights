@@ -11,22 +11,21 @@ headings:
     label: What gets exported
 ---
 
-The export turns a note's highlights into a short summary, with a heading per category. Use it to collect every open question from a paper, or the key ideas from an article.
+The export turns a note's highlights into a short summary, with a heading per meaning. Use it to collect every disagreement from a paper, or the key concepts from an article.
 
 ```markdown
 Highlights from [[How to take smart notes]]
 
-### Important
+### Key concepts
+
 - Writing is the medium of thinking
 
-### Question
-- Does this work for group research?
+### Disagree
 
-### Key idea
-- Permanent notes should make sense on their own
+- Permanent notes don't need to stand alone
 ```
 
-Sections follow the order of your categories, and categories with no highlights are left out.
+Sections follow the colour order (red, orange, yellow, green, blue, purple), and colours with no highlights are left out. Highlights inside a section keep their order in the note.
 
 ### Export to a note {#export-to-note}
 
@@ -40,6 +39,7 @@ This creates `<note> – Highlights.md` in the same folder. If that note already
 
 ### What gets exported {#what-gets-exported}
 
-- Each highlight's text, without its marker.
-- Plain highlights, under an **Uncategorised** heading at the end. Turn off **Include uncategorised highlights in export** in settings to leave them out.
+- Each highlight's text, without its colour emoji.
+- Plain `==highlights==`, under yellow's meaning, together with yellow ones.
 - Highlights in code blocks, inline code and frontmatter are skipped.
+- If a note has no highlights, you get a "No highlights found" notice.

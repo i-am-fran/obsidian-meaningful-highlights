@@ -7,14 +7,18 @@ collections:
     output: false
 
 title: "Meaningful Highlights"
-tagline: "An Obsidian plugin that gives every highlight colour a meaning. Red can mean important, purple a question, and the export groups your highlights by meaning."
-description: "Meaningful Highlights is an Obsidian plugin for highlights with meanings: start a highlight with a marker like ==(?)text==, choose your own categories and colours, and export highlights grouped by category."
+tagline: "An Obsidian plugin that gives Obsidian's highlight colours a meaning. Yellow can mean key concept, purple a disagreement, and the export groups your highlights by meaning."
+description: "Meaningful Highlights is an Obsidian plugin that gives Obsidian's highlight colours a meaning, applies them from a toolbar, and exports highlights grouped by meaning."
 github_url: "https://github.com/i-am-fran/obsidian-meaningful-highlights"
 author_url: "https://iamfran.com"
 author_label: "iamfran.com"
 repository: "i-am-fran/obsidian-meaningful-highlights"
 url: "https://i-am-fran.github.io"
 baseurl: "/obsidian-meaningful-highlights"
+
+# GitHub Pages turns on the Primer theme by default, whose style.scss can
+# overwrite the template's assets/css/style.css. Turn it off.
+theme: null
 
 markdown: kramdown
 kramdown:
@@ -26,3 +30,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - .bundle
+  - superpowers

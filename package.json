@@ -1,24 +1,33 @@
 {
-  "name": "meaningful-highlights",
-  "version": "2026.10.1",
-  "description": "Categorised, colour-coded highlights using Flexoki colours, with Markdown export.",
-  "main": "main.js",
-  "scripts": {
-    "dev": "node esbuild.config.mjs",
-    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
-    "test": "vitest run"
-  },
-  "license": "MIT",
-  "devDependencies": {
-    "@codemirror/language": "^6.10.0",
-    "@codemirror/state": "^6.4.0",
-    "@codemirror/view": "^6.26.0",
-    "@types/node": "^20.11.0",
-    "builtin-modules": "^3.3.0",
-    "esbuild": "^0.21.0",
-    "obsidian": "latest",
-    "tslib": "^2.6.0",
-    "typescript": "^5.4.0",
-    "vitest": "^1.6.0"
-  }
+	"name": "meaningful-highlights",
+	"version": "2026.12.1",
+	"description": "Give Obsidian's highlight colours a meaning, apply them from a toolbar, and export highlights grouped by meaning.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "vitest run",
+		"version": "node version-bump.mjs && git add manifest.json versions.json",
+		"lint": "eslint .",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	},
+	"keywords": [],
+	"license": "MIT",
+	"devDependencies": {
+		"@eslint/js": "^9.39.4",
+		"@types/node": "^22.15.17",
+		"esbuild": "^0.28.2",
+		"eslint": "^9.39.4",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-obsidianmd": "^0.4.2",
+		"globals": "^17.6.0",
+		"jiti": "^2.6.1",
+		"obsidian": "^1.14.4",
+		"prettier": "^3.10.2",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.72.0",
+		"vitest": "^5.0.5"
+	}
 }
