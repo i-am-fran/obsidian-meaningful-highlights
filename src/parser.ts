@@ -43,14 +43,14 @@ export function maskCode(text: string): string {
 	while ((line = lineRe.exec(text)) !== null) {
 		const start = line.index;
 		const end = start + line[0].length;
-		const f = /^ {0,3}(`{3,}|~{3,})/.exec(line[0]);
+		const run = /^ {0,3}(`{3,}|~{3,})/.exec(line[0])?.[1];
 		if (fence) {
-			if (f && f[1][0] === fence.char && f[1].length >= fence.len) {
+			if (run && run.charAt(0) === fence.char && run.length >= fence.len) {
 				blank(fence.start, end);
 				fence = null;
 			}
-		} else if (f) {
-			fence = { char: f[1][0], len: f[1].length, start };
+		} else if (run) {
+			fence = { char: run.charAt(0), len: run.length, start };
 		}
 		if (line[0].length === 0) lineRe.lastIndex++;
 	}

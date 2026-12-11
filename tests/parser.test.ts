@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { findHighlights, highlightEdit, maskCode } from "../src/parser";
+import { findHighlights, highlightEdit, maskCode, type HighlightMatch } from "../src/parser";
+
+/** The one highlight in `text`; fails the test when there isn't exactly one. */
+function only(text: string): HighlightMatch {
+	const all = findHighlights(text);
+	expect(all).toHaveLength(1);
+	return all[0] as HighlightMatch;
+}
 
 const summary = (text: string) => findHighlights(text).map((h) => [h.color, h.text]);
 
@@ -16,7 +23,7 @@ describe("findHighlights", () => {
 	});
 
 	it("treats a plain highlight as yellow with an empty marker range", () => {
-		const [h] = findHighlights("==plain==");
+		const h = only("==plain==");
 		expect(h).toMatchObject({ color: "yellow", text: "plain" });
 		expect(h.markerFrom).toBe(h.contentFrom);
 		expect(h.markerTo).toBe(h.contentFrom);
@@ -27,7 +34,7 @@ describe("findHighlights", () => {
 	});
 
 	it("reads the square emoji as colours", () => {
-		const [h] = findHighlights("==🟥x==");
+		const h = only("==🟥x==");
 		expect(h.color).toBe("red");
 		expect(h.markerTo - h.markerFrom).toBe(2);
 	});
@@ -48,7 +55,7 @@ describe("findHighlights", () => {
 
 	it("returns correct offsets", () => {
 		const text = "x ==🔴hi== y";
-		const [h] = findHighlights(text);
+		const h = only(text);
 		expect(text.slice(h.from, h.to)).toBe("==🔴hi==");
 		expect(text.slice(h.contentFrom, h.contentTo)).toBe("🔴hi");
 		expect(text.slice(h.markerFrom, h.markerTo)).toBe("🔴");

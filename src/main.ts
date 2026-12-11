@@ -46,12 +46,12 @@ export default class MeaningfulHighlights extends Plugin {
 		this.addCommand({
 			id: "export-highlights-to-note",
 			name: "Export highlights to note",
-			checkCallback: (checking) => this.withActiveNote(checking, (f) => exportHighlightsToNote(this.app, f, this.settings)),
+			checkCallback: (checking) => this.withActiveNote(checking, (f) => void exportHighlightsToNote(this.app, f, this.settings)),
 		});
 		this.addCommand({
 			id: "copy-highlights",
 			name: "Copy highlights",
-			checkCallback: (checking) => this.withActiveNote(checking, (f) => copyHighlights(this.app, f, this.settings)),
+			checkCallback: (checking) => this.withActiveNote(checking, (f) => void copyHighlights(this.app, f, this.settings)),
 		});
 		this.addCommand({
 			id: "toggle-toolbar",

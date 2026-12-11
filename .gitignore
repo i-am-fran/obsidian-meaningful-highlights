@@ -5,3 +5,8 @@ docs/.jekyll-cache/
 docs/vendor/
 docs/.bundle/
 docs/Gemfile.lock
+main.js
+.superpowers/
+.claude
+CLAUDE.md
+TODO.md
