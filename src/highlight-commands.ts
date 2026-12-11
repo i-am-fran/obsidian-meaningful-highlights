@@ -1,21 +1,21 @@
-import { Editor, Notice, addIcon, removeIcon } from "obsidian";
-import { COLOR_IDS, ColorId, colorLabel } from "./colors";
-import type MeaningfulHighlights from "./main";
-import type { HighlighterSettings } from "./settings";
-import { findHighlights, highlightEdit } from "./parser";
+import { Editor, Notice, addIcon, removeIcon } from 'obsidian';
+import { COLOR_IDS, ColorId, colorLabel } from './colors';
+import type MeaningfulHighlights from './main';
+import type { HighlighterSettings } from './settings';
+import { findHighlights, highlightEdit } from './parser';
 
 export function swatchIconId(color: ColorId): string {
 	return `mhl-swatch-${color}`;
 }
 
-type Meanings = HighlighterSettings["meanings"];
+type Meanings = HighlighterSettings['meanings'];
 
 // Explains why highlightEdit had nothing to do.
 function noEditMessage(line: string, from: number, to: number, color: ColorId, meanings: Meanings): string {
 	const inside = findHighlights(line, { skipCode: false }).find((h) => from >= h.from && to <= h.to);
 	if (inside) return `Already highlighted as ${colorLabel(color, meanings)}.`;
-	if (line.slice(from, to).trim() !== "") return "The selection overlaps a highlight.";
-	return "Select some text, or put the cursor inside a highlight.";
+	if (line.slice(from, to).trim() !== '') return 'The selection overlaps a highlight.';
+	return 'Select some text, or put the cursor inside a highlight.';
 }
 
 /**
@@ -23,8 +23,8 @@ function noEditMessage(line: string, from: number, to: number, color: ColorId, m
  * cursor.
  */
 export function applyHighlight(editor: Editor, color: ColorId, meanings: Meanings): void {
-	const from = editor.getCursor("from");
-	const to = editor.getCursor("to");
+	const from = editor.getCursor('from');
+	const to = editor.getCursor('to');
 	if (from.line !== to.line) {
 		new Notice("Highlights can't span more than one line.");
 		return;

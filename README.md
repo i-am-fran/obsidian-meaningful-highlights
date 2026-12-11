@@ -1,4 +1,5 @@
 <!-- Screenshot: a note with highlights in several colours. Save as docs/images/live-preview.png -->
+
 ![A note with highlights in several colours](docs/images/live-preview.png)
 
 Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives each of Obsidian's highlight colours a meaning. You decide what red, yellow or purple stands for, apply colours from a toolbar, and export a note's highlights grouped by meaning.
@@ -24,6 +25,7 @@ Your notes contain nothing plugin-specific. Without the plugin, they look exactl
 **A meaning for each colour.** Under **Settings → Meaningful Highlights**, type what each of the six colours means. Leave one empty and it keeps its name.
 
 <!-- Screenshot: the Meanings list in settings. Save as docs/images/settings.png -->
+
 ![The six colours in settings, each with a meaning](docs/images/settings.png)
 
 **A toolbar of colours.** Turn it on and a row of the six colours sits at the bottom of each note. Select text and click a colour, or click inside a highlight to change its colour. It can show the meanings as names. Bind a hotkey to **Toggle highlight toolbar** to show and hide it. On mobile it's a row of dots.

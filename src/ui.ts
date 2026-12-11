@@ -1,19 +1,16 @@
-import { App, Modal, Setting } from "obsidian";
+import { App, Modal, Setting } from 'obsidian';
 
-export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Shows a Cancel / confirm dialog and resolves to true when confirmed. */
-export function confirm(
-	app: App,
-	options: { title: string; message: string; confirmText: string; warning?: boolean },
-): Promise<boolean> {
+export function confirm(app: App, options: { title: string; message: string; confirmText: string; warning?: boolean }): Promise<boolean> {
 	return new Promise((resolve) => {
 		let confirmed = false;
 		const modal = new Modal(app);
 		modal.titleEl.setText(options.title);
-		modal.contentEl.createEl("p", { text: options.message });
+		modal.contentEl.createEl('p', { text: options.message });
 		new Setting(modal.contentEl)
-			.addButton((b) => b.setButtonText("Cancel").onClick(() => modal.close()))
+			.addButton((b) => b.setButtonText('Cancel').onClick(() => modal.close()))
 			.addButton((b) => {
 				b.setButtonText(options.confirmText).onClick(() => {
 					confirmed = true;

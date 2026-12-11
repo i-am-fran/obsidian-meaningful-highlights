@@ -1,11 +1,11 @@
 {
-  "id": "meaningful-highlights",
-  "name": "Meaningful Highlights",
-  "version": "2026.10.2",
-  "minAppVersion": "1.14.0",
-  "description": "Give Obsidian's highlight colours a meaning, apply them from a toolbar, and export highlights grouped by meaning.",
-  "author": "Fran",
-  "authorUrl": "https://github.com/i-am-fran",
-  "fundingUrl": "https://www.buymeacoffee.com/iamfran",
-  "isDesktopOnly": false
+	"id": "meaningful-highlights",
+	"name": "Meaningful Highlights",
+	"version": "2026.10.2",
+	"minAppVersion": "1.14.0",
+	"description": "Give Obsidian's highlight colours a meaning, apply them from a toolbar, and export highlights grouped by meaning.",
+	"author": "Fran",
+	"authorUrl": "https://github.com/i-am-fran",
+	"fundingUrl": "https://www.buymeacoffee.com/iamfran",
+	"isDesktopOnly": false
 }

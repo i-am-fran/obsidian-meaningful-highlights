@@ -1,6 +1,6 @@
 // Pure parsing helpers. No `obsidian` import so this module can be unit-tested.
 
-import { COLOR_EMOJI, readColorMarker, type ColorId } from "./colors";
+import { COLOR_EMOJI, readColorMarker, type ColorId } from './colors';
 
 export interface HighlightMatch {
 	/** Colour of the highlight; "yellow" for a plain one. */
@@ -27,9 +27,9 @@ const HIGHLIGHT_RE = /==((?:[^=\n]|=(?!=))+?)==/g;
  * offsets are preserved but `==` inside them is never matched.
  */
 export function maskCode(text: string): string {
-	const out = text.split("");
+	const out = text.split('');
 	const blank = (from: number, to: number) => {
-		for (let i = from; i < to; i++) if (out[i] !== "\n") out[i] = " ";
+		for (let i = from; i < to; i++) if (out[i] !== '\n') out[i] = ' ';
 	};
 
 	// YAML frontmatter.
@@ -57,12 +57,12 @@ export function maskCode(text: string): string {
 	if (fence) blank(fence.start, text.length);
 
 	// Inline code spans, on what is left.
-	const masked = out.join("");
+	const masked = out.join('');
 	const inlineRe = /(`+)[^`\n][^\n]*?\1/g;
 	let m: RegExpExecArray | null;
 	while ((m = inlineRe.exec(masked)) !== null) blank(m.index, m.index + m[0].length);
 
-	return out.join("");
+	return out.join('');
 }
 
 /**
@@ -89,7 +89,7 @@ export function findHighlights(text: string, options: { skipCode?: boolean } = {
 		if (body.length === 0) continue;
 
 		results.push({
-			color: marker ? marker.color : "yellow",
+			color: marker ? marker.color : 'yellow',
 			text: body,
 			from,
 			to,
@@ -131,6 +131,6 @@ export function highlightEdit(line: string, from: number, to: number, color: Col
 	if (start >= end) return null;
 
 	const text = line.slice(start, end);
-	if (text.includes("==") || highlights.some((h) => h.from < end && h.to > start)) return null;
+	if (text.includes('==') || highlights.some((h) => h.from < end && h.to > start)) return null;
 	return { from: start, to: end, insert: `==${emoji}${text}==` };
 }

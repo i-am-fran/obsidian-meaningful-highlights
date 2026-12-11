@@ -1,26 +1,26 @@
-import { App, Notice, TFile, normalizePath } from "obsidian";
-import { highlightsMarkdown } from "./export-markdown";
-import type { HighlighterSettings } from "./settings-data";
-import { confirm, plural } from "./ui";
+import { App, Notice, TFile, normalizePath } from 'obsidian';
+import { highlightsMarkdown } from './export-markdown';
+import type { HighlighterSettings } from './settings-data';
+import { confirm, plural } from './ui';
 
 export async function copyHighlights(app: App, file: TFile, settings: HighlighterSettings): Promise<void> {
 	const content = await app.vault.cachedRead(file);
 	const { markdown, count } = highlightsMarkdown(content, settings.meanings, app.fileManager.generateMarkdownLink(file, file.path));
 	if (count === 0) {
-		new Notice("No highlights found");
+		new Notice('No highlights found');
 		return;
 	}
 	try {
 		await navigator.clipboard.writeText(markdown);
-		new Notice(`Copied ${plural(count, "highlight")}`);
+		new Notice(`Copied ${plural(count, 'highlight')}`);
 	} catch (err) {
-		console.error("Meaningful Highlights: clipboard write failed", err);
+		console.error('Meaningful Highlights: clipboard write failed', err);
 		new Notice("Couldn't copy highlights to the clipboard");
 	}
 }
 
 export async function exportHighlightsToNote(app: App, file: TFile, settings: HighlighterSettings): Promise<void> {
-	const folder = file.parent && file.parent.path !== "/" ? `${file.parent.path}/` : "";
+	const folder = file.parent && file.parent.path !== '/' ? `${file.parent.path}/` : '';
 	const targetPath = normalizePath(`${folder}${file.basename} – Highlights.md`);
 	if (targetPath === file.path) {
 		new Notice("Can't export a highlights note into itself");
@@ -30,7 +30,7 @@ export async function exportHighlightsToNote(app: App, file: TFile, settings: Hi
 	const content = await app.vault.cachedRead(file);
 	const { markdown, count } = highlightsMarkdown(content, settings.meanings, app.fileManager.generateMarkdownLink(file, targetPath));
 	if (count === 0) {
-		new Notice("No highlights found");
+		new Notice('No highlights found');
 		return;
 	}
 
@@ -42,9 +42,9 @@ export async function exportHighlightsToNote(app: App, file: TFile, settings: Hi
 	if (
 		existing &&
 		!(await confirm(app, {
-			title: "Overwrite highlights note?",
+			title: 'Overwrite highlights note?',
 			message: `"${targetPath}" already exists. Its contents will be replaced.`,
-			confirmText: "Overwrite",
+			confirmText: 'Overwrite',
 			warning: true,
 		}))
 	)
@@ -53,10 +53,10 @@ export async function exportHighlightsToNote(app: App, file: TFile, settings: Hi
 	try {
 		const target = existing ?? (await app.vault.create(targetPath, markdown));
 		if (existing) await app.vault.modify(existing, markdown);
-		await app.workspace.getLeaf("tab").openFile(target);
-		new Notice(`Exported ${plural(count, "highlight")}`);
+		await app.workspace.getLeaf('tab').openFile(target);
+		new Notice(`Exported ${plural(count, 'highlight')}`);
 	} catch (err) {
-		console.error("Meaningful Highlights: export failed", err);
+		console.error('Meaningful Highlights: export failed', err);
 		new Notice("Couldn't export highlights. See the console for details.");
 	}
 }

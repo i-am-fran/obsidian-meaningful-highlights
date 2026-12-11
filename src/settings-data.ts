@@ -1,7 +1,7 @@
 // Settings shape, defaults and validation. No `obsidian` import so this module
 // can be unit-tested.
 
-import { COLOR_IDS, ColorId } from "./colors";
+import { COLOR_IDS, ColorId } from './colors';
 
 export interface HighlighterSettings {
 	/** What each colour means. Stored untrimmed; an empty string means no meaning. */
@@ -13,7 +13,7 @@ export interface HighlighterSettings {
 }
 
 function emptyMeanings(): Record<ColorId, string> {
-	return Object.fromEntries(COLOR_IDS.map((id) => [id, ""])) as Record<ColorId, string>;
+	return Object.fromEntries(COLOR_IDS.map((id) => [id, ''])) as Record<ColorId, string>;
 }
 
 export const DEFAULT_SETTINGS: HighlighterSettings = {
@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: HighlighterSettings = {
 
 /** Validates data loaded from data.json, falling back to defaults for anything malformed. */
 export function sanitizeSettings(raw: unknown): HighlighterSettings {
-	const data = (raw && typeof raw === "object" ? raw : {}) as Partial<HighlighterSettings>;
+	const data = (raw && typeof raw === 'object' ? raw : {}) as Partial<HighlighterSettings>;
 	const settings: HighlighterSettings = {
 		meanings: emptyMeanings(),
 		showToolbar: DEFAULT_SETTINGS.showToolbar,
@@ -32,13 +32,13 @@ export function sanitizeSettings(raw: unknown): HighlighterSettings {
 	};
 
 	const saved = data.meanings;
-	if (saved && typeof saved === "object") {
+	if (saved && typeof saved === 'object') {
 		for (const id of COLOR_IDS) {
 			const value = (saved as Record<string, unknown>)[id];
-			if (typeof value === "string") settings.meanings[id] = value;
+			if (typeof value === 'string') settings.meanings[id] = value;
 		}
 	}
-	if (typeof data.showToolbar === "boolean") settings.showToolbar = data.showToolbar;
-	if (typeof data.showNames === "boolean") settings.showNames = data.showNames;
+	if (typeof data.showToolbar === 'boolean') settings.showToolbar = data.showToolbar;
+	if (typeof data.showNames === 'boolean') settings.showNames = data.showNames;
 	return settings;
 }

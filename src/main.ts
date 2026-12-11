@@ -1,8 +1,8 @@
-import { Menu, Plugin, TFile } from "obsidian";
-import { HighlightCommands } from "./highlight-commands";
-import { copyHighlights, exportHighlightsToNote } from "./export";
-import { HighlighterSettingTab, HighlighterSettings, sanitizeSettings } from "./settings";
-import { HighlightToolbar } from "./toolbar";
+import { Menu, Plugin, TFile } from 'obsidian';
+import { HighlightCommands } from './highlight-commands';
+import { copyHighlights, exportHighlightsToNote } from './export';
+import { HighlighterSettingTab, HighlighterSettings, sanitizeSettings } from './settings';
+import { HighlightToolbar } from './toolbar';
 
 export default class MeaningfulHighlights extends Plugin {
 	settings!: HighlighterSettings;
@@ -18,25 +18,25 @@ export default class MeaningfulHighlights extends Plugin {
 
 		this.toolbar = new HighlightToolbar(this.app.workspace, () => this.settings);
 		this.app.workspace.onLayoutReady(() => this.toolbar.attachAll());
-		this.registerEvent(this.app.workspace.on("layout-change", () => this.toolbar.attachAll()));
+		this.registerEvent(this.app.workspace.on('layout-change', () => this.toolbar.attachAll()));
 
 		this.registerEvent(
-			this.app.workspace.on("file-menu", (menu, file) => {
-				if (!(file instanceof TFile) || file.extension !== "md") return;
+			this.app.workspace.on('file-menu', (menu, file) => {
+				if (!(file instanceof TFile) || file.extension !== 'md') return;
 				menu.addItem((item) => {
-					item.setTitle("Export highlights...").setIcon("highlighter");
+					item.setTitle('Export highlights...').setIcon('highlighter');
 					// `setSubmenu` exists at runtime but isn't in the public typings.
 					const submenu = (item as unknown as { setSubmenu: () => Menu }).setSubmenu();
 					submenu.addItem((sub) =>
 						sub
-							.setTitle("To a new note")
-							.setIcon("file-plus")
+							.setTitle('To a new note')
+							.setIcon('file-plus')
 							.onClick(() => exportHighlightsToNote(this.app, file, this.settings)),
 					);
 					submenu.addItem((sub) =>
 						sub
-							.setTitle("Copy to clipboard")
-							.setIcon("clipboard-copy")
+							.setTitle('Copy to clipboard')
+							.setIcon('clipboard-copy')
 							.onClick(() => copyHighlights(this.app, file, this.settings)),
 					);
 				});
@@ -44,18 +44,18 @@ export default class MeaningfulHighlights extends Plugin {
 		);
 
 		this.addCommand({
-			id: "export-highlights-to-note",
-			name: "Export highlights to note",
+			id: 'export-highlights-to-note',
+			name: 'Export highlights to note',
 			checkCallback: (checking) => this.withActiveNote(checking, (f) => void exportHighlightsToNote(this.app, f, this.settings)),
 		});
 		this.addCommand({
-			id: "copy-highlights",
-			name: "Copy highlights",
+			id: 'copy-highlights',
+			name: 'Copy highlights',
 			checkCallback: (checking) => this.withActiveNote(checking, (f) => void copyHighlights(this.app, f, this.settings)),
 		});
 		this.addCommand({
-			id: "toggle-toolbar",
-			name: "Toggle highlight toolbar",
+			id: 'toggle-toolbar',
+			name: 'Toggle highlight toolbar',
 			callback: () => void this.toggleToolbar(),
 		});
 	}
@@ -82,7 +82,7 @@ export default class MeaningfulHighlights extends Plugin {
 
 	private withActiveNote(checking: boolean, run: (file: TFile) => void): boolean {
 		const file = this.app.workspace.getActiveFile();
-		if (!file || file.extension !== "md") return false;
+		if (!file || file.extension !== 'md') return false;
 		if (!checking) run(file);
 		return true;
 	}
