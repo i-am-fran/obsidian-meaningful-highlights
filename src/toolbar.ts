@@ -1,7 +1,7 @@
 import { MarkdownView, Workspace } from 'obsidian';
-import { COLOR_IDS, colorLabel } from './colors';
-import { applyHighlight } from './highlight-commands';
-import type { HighlighterSettings } from './settings';
+import { COLOUR_IDS, colourLabel } from './colours';
+import { applyHighlight } from './highlightCommands';
+import type { MeaningfulHighlightsSettings } from './settingsData';
 
 const BAR_CLASS = 'mhl-toolbar';
 
@@ -13,7 +13,7 @@ const BAR_CLASS = 'mhl-toolbar';
 export class HighlightToolbar {
 	constructor(
 		private workspace: Workspace,
-		private getSettings: () => HighlighterSettings,
+		private getSettings: () => MeaningfulHighlightsSettings,
 	) {}
 
 	/** Adds a bar to every Markdown view that lacks one. Call on layout changes. */
@@ -30,6 +30,7 @@ export class HighlightToolbar {
 		this.attachAll();
 	}
 
+	/** Removes every bar. */
 	removeAll(): void {
 		for (const view of this.markdownViews()) {
 			view.containerEl.querySelectorAll(`:scope > .${BAR_CLASS}`).forEach((el) => el.remove());
@@ -48,19 +49,19 @@ export class HighlightToolbar {
 		const bar = view.containerEl.createDiv({ cls: BAR_CLASS, attr: { role: 'toolbar', 'aria-label': 'Highlight colours' } });
 		bar.toggleClass('mhl-show-names', settings.showNames);
 
-		for (const color of COLOR_IDS) {
-			const label = colorLabel(color, settings.meanings);
+		for (const colour of COLOUR_IDS) {
+			const label = colourLabel(colour, settings.meanings);
 			const button = bar.createEl('button', {
 				cls: 'mhl-toolbar-button',
 				attr: { type: 'button', 'aria-label': `Highlight as ${label}` },
 			});
-			button.style.setProperty('--mhl-dot', `var(--color-${color})`);
-			button.style.setProperty('--mhl-bg', `var(--highlight-background-${color})`);
+			button.style.setProperty('--mhl-dot', `var(--color-${colour})`);
+			button.style.setProperty('--mhl-bg', `var(--highlight-background-${colour})`);
 			button.createSpan({ cls: 'mhl-toolbar-dot' });
 			button.createSpan({ cls: 'mhl-toolbar-label', text: label });
 			// Keep focus and selection in the editor.
 			button.addEventListener('mousedown', (e) => e.preventDefault());
-			button.addEventListener('click', () => applyHighlight(view.editor, color, settings.meanings));
+			button.addEventListener('click', () => applyHighlight(view.editor, colour, settings.meanings));
 		}
 	}
 }

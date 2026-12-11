@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { ColorId } from '../src/colors';
-import { highlightsMarkdown } from '../src/export-markdown';
+import type { ColourId } from '../src/colours';
+import { highlightsMarkdown } from '../src/exportMarkdown';
 
-const none = (): Record<ColorId, string> => ({
+const none = (): Record<ColourId, string> => ({
 	red: '',
 	orange: '',
 	yellow: '',

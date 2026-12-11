@@ -1,19 +1,20 @@
 import { Editor, Notice, addIcon, removeIcon } from 'obsidian';
-import { COLOR_IDS, ColorId, colorLabel } from './colors';
-import type MeaningfulHighlights from './main';
-import type { HighlighterSettings } from './settings';
+import { COLOUR_IDS, colourLabel, type ColourId } from './colours';
+import type MeaningfulHighlightsPlugin from './main';
+import type { MeaningfulHighlightsSettings } from './settingsData';
 import { findHighlights, highlightEdit } from './parser';
 
-export function swatchIconId(color: ColorId): string {
-	return `mhl-swatch-${color}`;
+/** The id of the coloured dot icon for a colour's command. */
+export function swatchIconId(colour: ColourId): string {
+	return `mhl-swatch-${colour}`;
 }
 
-type Meanings = HighlighterSettings['meanings'];
+type Meanings = MeaningfulHighlightsSettings['meanings'];
 
 // Explains why highlightEdit had nothing to do.
-function noEditMessage(line: string, from: number, to: number, color: ColorId, meanings: Meanings): string {
+function noEditMessage(line: string, from: number, to: number, colour: ColourId, meanings: Meanings): string {
 	const inside = findHighlights(line, { skipCode: false }).find((h) => from >= h.from && to <= h.to);
-	if (inside) return `Already highlighted as ${colorLabel(color, meanings)}.`;
+	if (inside) return `Already highlighted as ${colourLabel(colour, meanings)}.`;
 	if (line.slice(from, to).trim() !== '') return 'The selection overlaps a highlight.';
 	return 'Select some text, or put the cursor inside a highlight.';
 }
@@ -22,7 +23,7 @@ function noEditMessage(line: string, from: number, to: number, color: ColorId, m
  * Highlights the selection in a colour, or recolours the highlight under the
  * cursor.
  */
-export function applyHighlight(editor: Editor, color: ColorId, meanings: Meanings): void {
+export function applyHighlight(editor: Editor, colour: ColourId, meanings: Meanings): void {
 	const from = editor.getCursor('from');
 	const to = editor.getCursor('to');
 	if (from.line !== to.line) {
@@ -31,9 +32,9 @@ export function applyHighlight(editor: Editor, color: ColorId, meanings: Meaning
 	}
 
 	const line = editor.getLine(from.line);
-	const edit = highlightEdit(line, from.ch, to.ch, color);
+	const edit = highlightEdit(line, from.ch, to.ch, colour);
 	if (!edit) {
-		new Notice(noEditMessage(line, from.ch, to.ch, color, meanings));
+		new Notice(noEditMessage(line, from.ch, to.ch, colour, meanings));
 		return;
 	}
 	editor.replaceRange(edit.insert, { line: from.line, ch: edit.from }, { line: from.line, ch: edit.to });
@@ -41,8 +42,8 @@ export function applyHighlight(editor: Editor, color: ColorId, meanings: Meaning
 }
 
 // Filled circle in the theme's colour, so the icon follows light/dark mode.
-const swatchSvg = (color: ColorId) =>
-	`<circle cx="50" cy="50" r="38" fill="var(--color-${color})" stroke="currentColor" stroke-width="6"/>`;
+const swatchSvg = (colour: ColourId): string =>
+	`<circle cx="50" cy="50" r="38" fill="var(--color-${colour})" stroke="currentColor" stroke-width="6"/>`;
 
 /**
  * One "Highlight as <label>" command per colour, each with a coloured dot icon
@@ -52,24 +53,26 @@ const swatchSvg = (color: ColorId) =>
 export class HighlightCommands {
 	private registered: { commandId: string; iconId: string }[] = [];
 
-	constructor(private plugin: MeaningfulHighlights) {}
+	constructor(private plugin: MeaningfulHighlightsPlugin) {}
 
+	/** Registers the commands again with the current meanings in their names. */
 	refresh(): void {
 		this.removeAll();
-		for (const color of COLOR_IDS) {
-			const commandId = `highlight-${color}`;
-			const iconId = swatchIconId(color);
-			addIcon(iconId, swatchSvg(color));
+		for (const colour of COLOUR_IDS) {
+			const commandId = `highlight-${colour}`;
+			const iconId = swatchIconId(colour);
+			addIcon(iconId, swatchSvg(colour));
 			this.plugin.addCommand({
 				id: commandId,
-				name: `Highlight as ${colorLabel(color, this.plugin.settings.meanings)}`,
+				name: `Highlight as ${colourLabel(colour, this.plugin.settings.meanings)}`,
 				icon: iconId,
-				editorCallback: (editor) => applyHighlight(editor, color, this.plugin.settings.meanings),
+				editorCallback: (editor) => applyHighlight(editor, colour, this.plugin.settings.meanings),
 			});
 			this.registered.push({ commandId, iconId });
 		}
 	}
 
+	/** Removes every command and icon this added. */
 	removeAll(): void {
 		for (const { commandId, iconId } of this.registered) {
 			this.plugin.removeCommand(commandId);

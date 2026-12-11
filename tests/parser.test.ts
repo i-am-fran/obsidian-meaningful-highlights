@@ -8,7 +8,7 @@ function only(text: string): HighlightMatch {
 	return all[0] as HighlightMatch;
 }
 
-const summary = (text: string) => findHighlights(text).map((h) => [h.color, h.text]);
+const summary = (text: string) => findHighlights(text).map((h) => [h.colour, h.text]);
 
 describe('findHighlights', () => {
 	it('maps each emoji to its colour', () => {
@@ -24,7 +24,7 @@ describe('findHighlights', () => {
 
 	it('treats a plain highlight as yellow with an empty marker range', () => {
 		const h = only('==plain==');
-		expect(h).toMatchObject({ color: 'yellow', text: 'plain' });
+		expect(h).toMatchObject({ colour: 'yellow', text: 'plain' });
 		expect(h.markerFrom).toBe(h.contentFrom);
 		expect(h.markerTo).toBe(h.contentFrom);
 	});
@@ -35,7 +35,7 @@ describe('findHighlights', () => {
 
 	it('reads the square emoji as colours', () => {
 		const h = only('==🟥x==');
-		expect(h.color).toBe('red');
+		expect(h.colour).toBe('red');
 		expect(h.markerTo - h.markerFrom).toBe(2);
 	});
 

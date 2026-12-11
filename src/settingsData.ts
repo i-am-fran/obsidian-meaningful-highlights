@@ -1,31 +1,33 @@
 // Settings shape, defaults and validation. No `obsidian` import so this module
 // can be unit-tested.
 
-import { COLOR_IDS, ColorId } from './colors';
+import { COLOUR_IDS, type ColourId } from './colours';
 
-export interface HighlighterSettings {
+/** What the plugin stores in data.json. */
+export interface MeaningfulHighlightsSettings {
 	/** What each colour means. Stored untrimmed; an empty string means no meaning. */
-	meanings: Record<ColorId, string>;
+	meanings: Record<ColourId, string>;
 	/** Show the colour toolbar at the bottom of each note. */
 	showToolbar: boolean;
 	/** Show colour names next to their meanings. */
 	showNames: boolean;
 }
 
-function emptyMeanings(): Record<ColorId, string> {
-	return Object.fromEntries(COLOR_IDS.map((id) => [id, ''])) as Record<ColorId, string>;
+function emptyMeanings(): Record<ColourId, string> {
+	return Object.fromEntries(COLOUR_IDS.map((id) => [id, ''])) as Record<ColourId, string>;
 }
 
-export const DEFAULT_SETTINGS: HighlighterSettings = {
+/** Settings for a new install: no meanings, toolbar hidden, names shown. */
+export const DEFAULT_SETTINGS: MeaningfulHighlightsSettings = {
 	meanings: emptyMeanings(),
 	showToolbar: false,
 	showNames: true,
 };
 
 /** Validates data loaded from data.json, falling back to defaults for anything malformed. */
-export function sanitizeSettings(raw: unknown): HighlighterSettings {
-	const data = (raw && typeof raw === 'object' ? raw : {}) as Partial<HighlighterSettings>;
-	const settings: HighlighterSettings = {
+export function sanitizeSettings(raw: unknown): MeaningfulHighlightsSettings {
+	const data = (raw && typeof raw === 'object' ? raw : {}) as Partial<MeaningfulHighlightsSettings>;
+	const settings: MeaningfulHighlightsSettings = {
 		meanings: emptyMeanings(),
 		showToolbar: DEFAULT_SETTINGS.showToolbar,
 		showNames: DEFAULT_SETTINGS.showNames,
@@ -33,7 +35,7 @@ export function sanitizeSettings(raw: unknown): HighlighterSettings {
 
 	const saved = data.meanings;
 	if (saved && typeof saved === 'object') {
-		for (const id of COLOR_IDS) {
+		for (const id of COLOUR_IDS) {
 			const value = (saved as Record<string, unknown>)[id];
 			if (typeof value === 'string') settings.meanings[id] = value;
 		}

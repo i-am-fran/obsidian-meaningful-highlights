@@ -74,8 +74,7 @@ button.mhl-toolbar-button:focus-visible {
 /* Mobile: a floating capsule of colour dots, styled like Obsidian's editing
    toolbar pill (same height, background and button width) so the two read as
    a pair. It stays part of the note's layout (not fixed or floating), so it
-   stacks above the toolbar instead of covering it. Names live in aria-label
-   and title. */
+   stacks above the toolbar instead of covering it. Names live in aria-label. */
 body.is-mobile .mhl-toolbar {
 	flex-wrap: nowrap;
 	justify-content: safe center;

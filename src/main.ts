@@ -1,17 +1,19 @@
 import { Menu, Plugin, TFile } from 'obsidian';
-import { HighlightCommands } from './highlight-commands';
+import { HighlightCommands } from './highlightCommands';
 import { copyHighlights, exportHighlightsToNote } from './export';
-import { HighlighterSettingTab, HighlighterSettings, sanitizeSettings } from './settings';
+import { MeaningfulHighlightsSettingTab } from './settings';
+import { DEFAULT_SETTINGS, sanitizeSettings, type MeaningfulHighlightsSettings } from './settingsData';
 import { HighlightToolbar } from './toolbar';
 
-export default class MeaningfulHighlights extends Plugin {
-	settings!: HighlighterSettings;
+/** Gives each highlight colour a meaning, applies colours from a toolbar, and exports highlights by meaning. */
+export default class MeaningfulHighlightsPlugin extends Plugin {
+	settings: MeaningfulHighlightsSettings = { ...DEFAULT_SETTINGS };
 	private toolbar!: HighlightToolbar;
 	private highlightCommands!: HighlightCommands;
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
-		this.addSettingTab(new HighlighterSettingTab(this.app, this));
+		this.addSettingTab(new MeaningfulHighlightsSettingTab(this.app, this));
 
 		this.highlightCommands = new HighlightCommands(this);
 		this.highlightCommands.refresh();
@@ -75,6 +77,7 @@ export default class MeaningfulHighlights extends Plugin {
 		this.highlightCommands.refresh();
 	}
 
+	/** Shows or hides the toolbar in every note. */
 	async toggleToolbar(): Promise<void> {
 		this.settings.showToolbar = !this.settings.showToolbar;
 		await this.saveSettings();

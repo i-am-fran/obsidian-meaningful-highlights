@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { COLOR_IDS } from '../src/colors';
-import { DEFAULT_SETTINGS, sanitizeSettings } from '../src/settings-data';
+import { COLOUR_IDS } from '../src/colours';
+import { DEFAULT_SETTINGS, sanitizeSettings } from '../src/settingsData';
 
 describe('DEFAULT_SETTINGS', () => {
 	it('has an empty meaning for every colour', () => {
-		expect(Object.keys(DEFAULT_SETTINGS.meanings)).toEqual([...COLOR_IDS]);
-		for (const id of COLOR_IDS) expect(DEFAULT_SETTINGS.meanings[id]).toBe('');
+		expect(Object.keys(DEFAULT_SETTINGS.meanings)).toEqual([...COLOUR_IDS]);
+		for (const id of COLOUR_IDS) expect(DEFAULT_SETTINGS.meanings[id]).toBe('');
 		expect(DEFAULT_SETTINGS.showToolbar).toBe(false);
 		expect(DEFAULT_SETTINGS.showNames).toBe(true);
 	});
@@ -32,7 +32,7 @@ describe('sanitizeSettings', () => {
 			showNames: false,
 		});
 		expect(result.meanings.green).toBe('Actionable');
-		for (const id of COLOR_IDS) if (id !== 'green') expect(result.meanings[id]).toBe('');
+		for (const id of COLOUR_IDS) if (id !== 'green') expect(result.meanings[id]).toBe('');
 		expect(result.meanings).not.toHaveProperty('pink');
 		expect(result.showToolbar).toBe(true);
 		expect(result.showNames).toBe(false);
