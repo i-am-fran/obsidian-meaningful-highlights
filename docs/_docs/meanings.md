@@ -6,12 +6,11 @@ headings:
   - id: six-colours
     label: The six colours
   - id: set-meanings
-    label: Setting meanings
+    label: Give a colour a meaning
 ---
 
 Obsidian has six highlight colours. Meaningful Highlights lets each one carry a meaning, such as key concept, action or disagreement.
 
-<!-- Screenshot: the Meanings list in settings. Save as docs/images/settings.png -->
 ![The six colours in settings, each with a meaning]({{ '/images/settings.png' | relative_url }}){: .doc-section__media}
 
 ### The six colours {#six-colours}
@@ -27,9 +26,9 @@ Obsidian has six highlight colours. Meaningful Highlights lets each one carry a 
 
 The colours and their order are Obsidian's. You can't add, remove or reorder them, or pick other colours. They follow your theme.
 
-### Setting meanings {#set-meanings}
+### Give a colour a meaning {#set-meanings}
 
-In Settings → Meaningful Highlights, under **Meanings**, type a meaning next to each colour. For example:
+In **Settings** → **Meaningful Highlights**, under **Meanings**, type a meaning next to each colour. For example:
 
 - Yellow: Key concepts
 - Green: Actionable

@@ -1,11 +1,16 @@
-<!-- Screenshot: a note with highlights in several colours. Save as docs/images/live-preview.png -->
+# Meaningful Highlights
+
 ![A note with highlights in several colours](docs/images/live-preview.png)
 
 Meaningful Highlights is an [Obsidian](https://obsidian.md) plugin that gives each of Obsidian's highlight colours a meaning. You decide what red, yellow or purple stands for, apply colours from a toolbar, and export a note's highlights grouped by meaning.
 
-[Documentation](https://i-am-fran.github.io/obsidian-meaningful-highlights/) · [Install in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights)
+- **[Install in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights)**
+- **[Documentation](https://i-am-fran.github.io/obsidian-meaningful-highlights/)**
+- **[Report a bug](https://github.com/i-am-fran/obsidian-meaningful-highlights/issues)**
 
-Obsidian 1.14 added coloured highlights, but its menus only say "Red" or "Green". If you highlight with a system, say yellow for key concepts, green for actions and purple for disagreements, the colours carry no meaning. This plugin adds it.
+<a href="https://www.buymeacoffee.com/iamfran" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="41" width="148"></a>
+
+Obsidian 1.14 added coloured highlights, but its menus only say "Red" or "Green". If you highlight with a system, say yellow for key concepts, green for actions and purple for disagreements, the colours carry no meaning. Meaningful Highlights adds it.
 
 ## How it works
 
@@ -17,13 +22,12 @@ Highlights use Obsidian's own colour syntax. A colour emoji at the start sets th
 ==🟢Send the draft to Sam==
 ```
 
-Your notes contain nothing plugin-specific. Without the plugin, they look exactly the same.
+Your notes contain nothing plugin-specific. Without Meaningful Highlights, they look exactly the same.
 
 ## Features
 
-**A meaning for each colour.** Under **Settings → Meaningful Highlights**, type what each of the six colours means. Leave one empty and it keeps its name.
+**A meaning for each colour.** Under **Settings** → **Meaningful Highlights**, type what each of the six colours means. Leave one empty and it keeps its name.
 
-<!-- Screenshot: the Meanings list in settings. Save as docs/images/settings.png -->
 ![The six colours in settings, each with a meaning](docs/images/settings.png)
 
 **A toolbar of colours.** Turn it on and a row of the six colours sits at the bottom of each note. Select text and click a colour, or click inside a highlight to change its colour. It can show the meanings as names. Bind a hotkey to **Toggle highlight toolbar** to show and hide it. On mobile it's a row of dots.
@@ -50,35 +54,50 @@ Every feature, including the little ones, is in [All features](https://i-am-fran
 
 ## Installation
 
-Meaningful Highlights needs Obsidian 1.14 or later. It works on desktop and mobile.
+You need Obsidian 1.14 or newer. Meaningful Highlights works on desktop and mobile.
 
-1. Open **Settings → Community plugins** in Obsidian.
-2. Turn off **Restricted mode** if it's on.
-3. Click **Browse**, search for "Meaningful Highlights", then click **Install** and **Enable**.
+To install Meaningful Highlights:
 
-Or [open it in Obsidian](https://obsidian.md/plugins?id=meaningful-highlights) directly.
+1. Open **Settings** → **Community plugins** → **Browse**.
+2. Search for **Meaningful Highlights**.
+3. Click **Install**, and then **Enable**.
 
-### Manual install
+Then [make your first highlight](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#first-highlight).
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/i-am-fran/obsidian-meaningful-highlights/releases/latest).
-2. Put them in `<your vault>/.obsidian/plugins/meaningful-highlights/`.
-3. Reload Obsidian and enable **Meaningful Highlights** under **Settings → Community plugins**.
+Other ways to install:
+
+- **BRAT:** add `i-am-fran/obsidian-meaningful-highlights` in the BRAT plugin to follow every release as soon as it's published.
+- **By hand:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/i-am-fran/obsidian-meaningful-highlights/releases/latest), put them in `<vault>/.obsidian/plugins/meaningful-highlights/`, and then turn on Meaningful Highlights in **Settings** → **Community plugins**. To check the files were built from this repository, run `gh attestation verify main.js --repo i-am-fran/obsidian-meaningful-highlights`.
 
 ## Settings
 
-Three settings: the meaning of each colour, **Show toolbar** and **Show names on toolbar**. See [Settings](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#settings).
+In **Settings** → **Meaningful Highlights** you give each colour a meaning and choose whether to show the toolbar and the names on it. Obsidian's settings search finds them, and finds a colour by its meaning. The documentation lists [every setting and its default](https://i-am-fran.github.io/obsidian-meaningful-highlights/docs.html#settings).
+
+## Support
+
+Found a bug or have an idea? [Open an issue](https://github.com/i-am-fran/obsidian-meaningful-highlights/issues).
+
+Meaningful Highlights is free. If it helps you, you can buy me a coffee:
+
+<a href="https://www.buymeacoffee.com/iamfran" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="60" width="217"></a>
 
 ## Development
 
-```bash
+```
 npm install
-npm run build   # type-check and bundle to main.js
-npm test        # unit tests
-npm run dev     # watch mode
+npm run dev     # watch build to main.js
+npm run build   # type-check and production build
+npm test        # vitest
+npm run lint    # eslint
+npm run format  # prettier
 ```
 
-To try a build, copy or symlink this folder to `<vault>/.obsidian/plugins/meaningful-highlights/` and enable the plugin. Obsidian loads `manifest.json`, `main.js` and `styles.css`.
+To try a build, link this folder to `<vault>/.obsidian/plugins/meaningful-highlights/` and turn it on. Changes are listed in the [changelog](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE).
+
+## Made with AI
+
+Part of this project has been developed with the help of AI. I'm improving my development skills and it's helping me to learn new skills and review my code. If you don't like it, I understand your stance.
