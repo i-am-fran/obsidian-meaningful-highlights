@@ -1,7 +1,7 @@
 {
 	"id": "meaningful-highlights",
 	"name": "Meaningful Highlights",
-	"version": "2026.12.1",
+	"version": "2026.12.2",
 	"minAppVersion": "1.14.0",
 	"description": "Give highlight colours a meaning, apply them from a toolbar, and export highlights grouped by meaning.",
 	"author": "Fran",
